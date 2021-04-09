@@ -102,7 +102,7 @@ echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
 ## Finalize changes
 
 ```bash
-transactional-update --continue initrd
+transactional-update initrd
 transactional-update --continue grub.cfg
 ```
 

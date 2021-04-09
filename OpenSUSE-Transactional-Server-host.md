@@ -14,7 +14,7 @@ usermod -a -G wheel ajr
 ## Install VFIO packages, `htop`, and `libhugetlbfs`
 
 ```bash
-transactional-update pkg ins libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
+transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
 ```
 
 \> `reboot`

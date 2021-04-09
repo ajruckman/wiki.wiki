@@ -45,10 +45,6 @@ setfacl -R -d -m user:v:rwx,group:v:rwx /opt/vm
 setfacl -R    -m user:v:rwx,group:v:rwx /opt/vm
 ```
 
-***
-
-# VFIO setup
-
 ## Networking
 
 ### Set these NICs to DHCP
@@ -70,6 +66,8 @@ END
 \> Change `WAIT_FOR_INTERFACES` to `""`
 
 ***
+
+# VFIO setup
 
 ## VM prep
 

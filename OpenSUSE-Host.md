@@ -84,7 +84,7 @@ echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/
 * `rd.driver.pre=vfio-pci` - load this module early (?)
 * `amd_iommu=on iommu=pt` - enable IOMMU; apparently you need both of these
 * `systemd.unified_cgroup_hierarchy=1` - force-enable cgroups v2; this allows using `systemd`'s `AllowedCPUs` directive for core isolation
-* `transparent_hugepage=never` - disabled some functions to make managing hugepages easier; we want to manage them ourselves
+* `transparent_hugepage=never` - disables some functions to make managing hugepages easier; we want to manage them ourselves
 * `hugepagesz=2M hugepages=15360` - allocate 15360 2MB hugepages, totaling 30 GBs
 * `vfio-pci.ids=10de:1c03,10de:10f1` - give devices with these device IDs to the VFIO driver; usually only necessary for GPUs, as other devices can be taken over at runtime
 

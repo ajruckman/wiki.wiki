@@ -1,10 +1,41 @@
-`usermod -a -G wheel ajr`
+# Host setup
+
+## Enable passwordless `sudo`
 
 `visudo`:  
 \> Uncomment `%wheel ...`
 
 
+## Add yourself to the `wheel` group
+```
+usermod -a -G wheel ajr
+```
+
+## Add a VM user and prepare your VM folder
+
+```
+groupadd -g 500 v
+useradd  -u 500 v
+
+usermod -a -G qemu v
+usermod -a -G kvm v
+usermod -a -G libvirt v
+usermod -a -G v v
+usermod -a -G v ajr
+
+mkdir /opt/vm
+
+chown v:v /opt/vm
+chmod g+s /opt/vm
+
+setfacl -R -b /opt/vm
+setfacl -R -d -m user:v:rwx,group:v:rwx /opt/vm
+setfacl -R    -m user:v:rwx,group:v:rwx /opt/vm
+```
+
 ***
+
+# VFIO setup
 
 ## Networking
 
@@ -30,11 +61,26 @@ END
 
 ## Install VFIO packages, `htop`, and `libhugetlbfs`
 
-`transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs`
-
-`reboot`
+```
+transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
+```
 
 ***
+
+## VM prep
+
+### Ensure that our hugepages are always reserved
+```
+echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
+```
+
+### Load these modules early with `dracut`
+
+```
+echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/dracut.conf.d/vfio.conf
+```
+
+### Set kernel command line flags
 
 `/etc/default/grub`:  
 \> `GRUB_TIMEOUT=1`  
@@ -48,3 +94,14 @@ END
 * `vfio-pci.ids=10de:1c03,10de:10f1` - give devices with these device IDs to the VFIO driver; usually only necessary for GPUs, as other devices can be taken over at runtime
 
 _Options in `GRUB_CMDLINE_LINUX_DEFAULT` are not applied in recovery mode, meaning you can recover your system without VFIO stealing your GPUs._
+
+***
+
+## Finalize changes
+
+```
+transactional-update --continue initrd
+transactional-update --continue grub.cfg
+```
+
+\> `reboot`

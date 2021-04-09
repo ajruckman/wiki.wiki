@@ -67,7 +67,7 @@ END
 
 ### Speed up boot by not waiting for DHCP
 `vim /etc/sysconfig/network/config`:  
-\> Change `WAIT_FOR_INTERFACES` to `1`
+\> Change `WAIT_FOR_INTERFACES` to `""`
 
 ***
 

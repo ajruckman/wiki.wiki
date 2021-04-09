@@ -19,6 +19,10 @@ transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm 
 
 \> `reboot`
 
+```bash
+systemctl enable libvirtd
+```
+
 ## Add a VM user and prepare your VM folder
 
 ```bash

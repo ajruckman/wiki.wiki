@@ -90,6 +90,8 @@ echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/
 
 _Options in `GRUB_CMDLINE_LINUX_DEFAULT` are not applied in recovery mode, meaning you can recover your system without VFIO stealing your GPUs._
 
+_On Linux hosts, transparent huge pages are huge pages that are automatically provisioned based on process requests. Transparent huge pages are provisioned on a best effort basis, attempting to provision 2 MB huge pages if available but falling back to 4 kB small pages if not. However, no upfront configuration is necessary. Refer to the Linux THP guide for more information._
+
 ### Ensure that our hugepages are always reserved
 ```bash
 echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf

@@ -69,11 +69,6 @@ END
 
 ## VM prep
 
-### Ensure that our hugepages are always reserved
-```bash
-echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
-```
-
 ### Load these modules early with `dracut`
 
 ```bash
@@ -94,6 +89,11 @@ echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/
 * `vfio-pci.ids=10de:1c03,10de:10f1` - give devices with these device IDs to the VFIO driver; usually only necessary for GPUs, as other devices can be taken over at runtime
 
 _Options in `GRUB_CMDLINE_LINUX_DEFAULT` are not applied in recovery mode, meaning you can recover your system without VFIO stealing your GPUs._
+
+### Ensure that our hugepages are always reserved
+```bash
+echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
+```
 
 ***
 

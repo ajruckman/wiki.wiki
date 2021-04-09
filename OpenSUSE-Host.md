@@ -11,6 +11,14 @@
 usermod -a -G wheel ajr
 ```
 
+## Install VFIO packages, `htop`, and `libhugetlbfs`
+
+```bash
+transactional-update pkg ins libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
+```
+
+\> `reboot`
+
 ## Add a VM user and prepare your VM folder
 
 ```bash
@@ -56,14 +64,6 @@ END
 ### Speed up boot by not waiting for DHCP
 `vim /etc/sysconfig/network/config`:  
 \> Change `WAIT_FOR_INTERFACES` to `1`
-
-***
-
-## Install VFIO packages, `htop`, and `libhugetlbfs`
-
-```bash
-transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
-```
 
 ***
 

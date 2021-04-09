@@ -7,13 +7,13 @@
 
 
 ## Add yourself to the `wheel` group
-```
+```bash
 usermod -a -G wheel ajr
 ```
 
 ## Add a VM user and prepare your VM folder
 
-```
+```bash
 groupadd -g 500 v
 useradd  -u 500 v
 
@@ -40,13 +40,13 @@ setfacl -R    -m user:v:rwx,group:v:rwx /opt/vm
 ## Networking
 
 ### Set these NICs to DHCP
-```
+```bash
 tee /etc/sysconfig/network/ifcfg-enp2s0 << END
 BOOTPROTO='dhcp'
 STARTMODE='auto'
 END
 ```
-```
+```bash
 tee /etc/sysconfig/network/ifcfg-enp6s0 << END
 BOOTPROTO='dhcp'
 STARTMODE='auto'
@@ -61,7 +61,7 @@ END
 
 ## Install VFIO packages, `htop`, and `libhugetlbfs`
 
-```
+```bash
 transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
 ```
 
@@ -70,13 +70,13 @@ transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm 
 ## VM prep
 
 ### Ensure that our hugepages are always reserved
-```
+```bash
 echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
 ```
 
 ### Load these modules early with `dracut`
 
-```
+```bash
 echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/dracut.conf.d/vfio.conf
 ```
 
@@ -99,7 +99,7 @@ _Options in `GRUB_CMDLINE_LINUX_DEFAULT` are not applied in recovery mode, meani
 
 ## Finalize changes
 
-```
+```bash
 transactional-update --continue initrd
 transactional-update --continue grub.cfg
 ```

@@ -230,3 +230,7 @@ pactl set-sink-mute 0 0
         <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket"/>
     </qemu:commandline>
 ```
+
+***
+
+echo "f	/dev/shm/looking-glass	0660	v	v	-" | tee /etc/tmpfiles.d/looking-glass.conf

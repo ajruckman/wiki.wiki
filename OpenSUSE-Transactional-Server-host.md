@@ -236,3 +236,10 @@ pactl set-sink-mute 0 0
 ```
 printf "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
 ```
+
+In Linux guest:
+```
+cd LookingGlass/module
+make
+sudo dkms install .
+```

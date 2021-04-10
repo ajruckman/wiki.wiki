@@ -258,3 +258,8 @@ Take ownership ourselves for now: `sudo chown ajr:ajr /dev/kvmfr0`
 ```
 looking-glass-client -s win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
 ```
+
+```
+firewall-cmd --permanent --zone=libvirt --add-rich-rule='rule family="ipv4" source address="10.90.1.0/24" port port="5900" protocol="tcp" accept'
+firewall-cmd --reload
+```

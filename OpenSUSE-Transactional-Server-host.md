@@ -234,5 +234,5 @@ pactl set-sink-mute 0 0
 ***
 
 ```
-echo "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
+printf "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
 ```

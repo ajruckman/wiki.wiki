@@ -220,7 +220,7 @@ pactl set-sink-mute 0 0
 ```
 
 
-```
+```xml
     <qemu:commandline>
         <qemu:arg value="-device"/>
         <qemu:arg value="ich9-intel-hda,bus=pcie.0,addr=0xa0"/> <!-- Change 0xa0 to 0xa1, 2, etc. for other VMs -->

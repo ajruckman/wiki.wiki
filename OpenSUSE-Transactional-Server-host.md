@@ -212,7 +212,7 @@ systemctl enable v-pulseaudio.service
 systemctl start  v-pulseaudio.service
 ```
 
-
 ```
+usermod -a -G audio v
 pacmd list-sinks
 ```

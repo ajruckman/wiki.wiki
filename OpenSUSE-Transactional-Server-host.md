@@ -256,5 +256,5 @@ Take ownership ourselves for now: `sudo chown ajr:ajr /dev/kvmfr0`
 
 
 ```
-looking-glass-client win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
+looking-glass-client -s win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
 ```

@@ -11,10 +11,10 @@
 usermod -a -G wheel ajr
 ```
 
-## Install VFIO packages, `htop`, and `libhugetlbfs`
+## Install VFIO packages, `htop`, `pulseaudio`, and `libhugetlbfs`
 
 ```bash
-transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop libhugetlbfs
+transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools htop pulseaudio libhugetlbfs
 ```
 
 \> `reboot`
@@ -27,7 +27,7 @@ systemctl enable libvirtd
 
 ```bash
 groupadd -g 500 v
-useradd  -u 500 v
+useradd  -u 500 -m v
 
 usermod -a -G qemu v
 usermod -a -G kvm v
@@ -43,6 +43,74 @@ chmod g+s /opt/vm
 setfacl -R -b /opt/vm
 setfacl -R -d -m user:v:rwx,group:v:rwx /opt/vm
 setfacl -R    -m user:v:rwx,group:v:rwx /opt/vm
+```
+
+```bash
+echo user = \"v\" >> /etc/libvirt/qemu.conf
+```
+
+```bash
+
+
+
+tee /etc/systemd/system/v-pulseaudio.service << END
+[Unit]
+Description=PulseAudio system server
+
+[Service]
+Type=notify
+User=v
+Group=v
+ExecStart=pulseaudio --daemonize=no --system --realtime --log-target=journal
+
+[Install]
+WantedBy=multi-user.target
+END
+
+
+NOT THIS
+
+tee /etc/systemd/system/v-pulseaudio.service << END
+[Unit]
+Description=Pulseaudio Sound Service for v
+Requires=v-pulseaudio.socket
+
+[Service]
+Type=notify
+User=v
+Group=v
+ExecStart=/usr/bin/pulseaudio --verbose --daemonize=no
+ExecStartPost=/usr/bin/pactl load-module module-alsa-sink
+Restart=on-failure
+
+[Install]
+Also=v-pulseaudio.socket
+WantedBy=default.target
+END
+
+tee /etc/systemd/system/v-pulseaudio.socket << END
+[Unit]
+Description=Pulseaudio Sound System for v
+
+[Socket]
+SocketUser=v
+SocketGroup=v
+Priority=6
+Backlog=5
+ListenStream=%t/pulse/native
+
+[Install]
+WantedBy=sockets.target
+END
+```
+
+```bash
+su - v -c "\
+systemctl --user daemon-reload;             \
+systemctl --user enable pulseaudio.service; \
+systemctl --user enable pulseaudio.socket;  \
+systemctl --user start pulseaudio.service   \
+"
 ```
 
 ## Networking

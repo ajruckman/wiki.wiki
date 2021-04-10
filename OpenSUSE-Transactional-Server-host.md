@@ -218,3 +218,15 @@ pacmd list-sinks
 pactl -- set-sink-volume 0 50%
 pactl set-sink-mute 0 0
 ```
+
+
+```
+    <qemu:commandline>
+        <qemu:arg value="-device"/>
+        <qemu:arg value="ich9-intel-hda,bus=pcie.0,addr=0xa0"/> <!-- Change 0xa0 to 0xa1, 2, etc. for other VMs -->
+        <qemu:arg value="-device"/>
+        <qemu:arg value="hda-micro,audiodev=hda"/>
+        <qemu:arg value="-audiodev"/>
+        <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket"/>
+    </qemu:commandline>
+```

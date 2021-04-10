@@ -254,12 +254,11 @@ printf 'SUBSYSTEM=="kvmfr", OWNER="ajr", GROUP="ajr", MODE="0660"' | sudo tee /e
 
 Take ownership ourselves for now: `sudo chown ajr:ajr /dev/kvmfr0`
 
-
-```
-looking-glass-client -s win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
-```
-
 ```
 firewall-cmd --permanent --zone=libvirt --add-rich-rule='rule family="ipv4" source address="10.90.1.0/24" port port="5900" protocol="tcp" accept'
 firewall-cmd --reload
+```
+
+```
+looking-glass-client win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -c 10.90.1.1 -f /dev/kvmfr0
 ```

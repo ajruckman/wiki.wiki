@@ -177,3 +177,37 @@ transactional-update --continue grub.cfg
 ```
 
 \> `reboot`
+
+***
+
+`/etc/pulse/default.pa`:
+```bash
+load-module module-native-protocol-unix auth-group=v socket=/tmp/pulse-socket
+```
+
+```bash
+echo exit-idle-time=-1 | tee -a /etc/pulse/daemon.conf
+```
+
+```bash
+echo default-server = unix:/tmp/pulse-socket | tee -a /etc/pulse/client.conf
+echo autospawn = no | tee -a /etc/pulse/client.conf
+```
+
+```bash
+tee /etc/systemd/system/v-pulseaudio.service << END
+[Unit]
+Description=PulseAudio sound server for v
+
+[Service]
+User=v
+ExecStart=/usr/bin/pulseaudio
+Restart=on-failure
+
+[Install]
+WantedBy=sound.target
+END
+
+systemctl enable v-pulseaudio.service
+systemctl start  v-pulseaudio.service
+```

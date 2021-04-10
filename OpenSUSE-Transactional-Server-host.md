@@ -211,3 +211,8 @@ END
 systemctl enable v-pulseaudio.service
 systemctl start  v-pulseaudio.service
 ```
+
+
+```
+pacmd list-sinks
+```

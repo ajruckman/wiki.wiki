@@ -215,4 +215,5 @@ systemctl start  v-pulseaudio.service
 ```
 usermod -a -G audio v
 pacmd list-sinks
+pactl set-sink-mute 0 0
 ```

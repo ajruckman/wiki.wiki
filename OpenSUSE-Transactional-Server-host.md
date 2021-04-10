@@ -47,6 +47,7 @@ setfacl -R    -m user:v:rwx,group:v:rwx /opt/vm
 
 ```bash
 echo user = \"v\" >> /etc/libvirt/qemu.conf
+echo group = \"v\" >> /etc/libvirt/qemu.conf
 ```
 
 ```bash

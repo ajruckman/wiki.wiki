@@ -246,10 +246,15 @@ sudo modprobe kvmfr
 ```
 
 
-```
-looking-glass-client win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
-```
 
+Automatic permissions for `/dev/kvmfr0`:
 ```
 printf 'SUBSYSTEM=="kvmfr", OWNER="ajr", GROUP="ajr", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvmfr.rules
+```
+
+Take ownership ourselves for now: `sudo chown ajr:ajr /dev/kvmfr0`
+
+
+```
+looking-glass-client win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -f /dev/kvmfr0
 ```

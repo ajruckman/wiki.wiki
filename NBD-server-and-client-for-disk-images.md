@@ -1,14 +1,24 @@
 # VM
 ```bash
-apt install nfs-kernel-server
+apt install nbd server
 
-tee -a /etc/exports << END
-/data/vm 10.90.1.1(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+tee /etc/nbd-server/conf.d/win10_2.conf << END
+[win10_2]
+    exportname = /data/vm/win10_2
+    port = 10809
 END
+```
 
-systemctl restart nfs-kernel-server
+`/etc/nbd-server/config`:
+```
+user = ajr
+group = ajr
+```
 
-ufw allow from 10.90.1.1 to 10.90.1.10 port nfs
+```bash
+ufw allow from 10.90.1.1 to 10.90.1.10 port 10809 proto tcp
+
+systemctl restart nbd-server
 ```
 
 

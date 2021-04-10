@@ -242,4 +242,5 @@ In Linux guest:
 cd LookingGlass/module
 make
 sudo dkms install .
+sudo modprobe kvmfr
 ```

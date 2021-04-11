@@ -32,6 +32,7 @@ useradd  -u 500 -m v
 usermod -a -G qemu v
 usermod -a -G kvm v
 usermod -a -G libvirt v
+usermod -a -G input v
 usermod -a -G v v
 usermod -a -G v ajr
 

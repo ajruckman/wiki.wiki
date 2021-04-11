@@ -21,8 +21,7 @@ chmod +x /opt/systemd-deisolate-cpus.sh
 tee /etc/systemd/system/isolate-cpus.service << END
 [Unit]
 Description=Restrict CPUs available to systemd processes
-Before=basic.target
-After=sysinit.target
+After=libvirtd.service
 DefaultDependencies=no
 
 [Service]

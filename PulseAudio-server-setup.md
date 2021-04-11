@@ -48,3 +48,41 @@ pactl set-sink-mute 0 0
     <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket"/>
 </qemu:commandline>
 ```
+
+***
+
+## Unmute and set volume whenever headphones are plugged in
+
+```bash
+transactional-update pkg in acpid
+reboot
+```
+
+```bash
+systemctl enable acpid
+systemctl start acpid
+```
+
+Find the event you want to monitor for by running:
+```bash
+acpi_listen
+and plugging in headphones; should be `jack/lineout LINEOUT plug`.
+
+```bash
+tee /etc/acpi/events/headphones-plug << END
+event=jack/lineout LINEOUT plug
+action=/etc/acpi/headphones-plug.sh
+END
+
+tee /etc/acpi/headphones-plug.sh << END
+#!/bin/bash
+su - v << END2
+pactl set-sink-volume alsa_output.pci-0000_0d_00.4.analog-stereo 50%
+pactl set-sink-mute alsa_output.pci-0000_0d_00.4.analog-stereo 0
+END2
+END
+
+chmod +x /etc/acpi/headphones-plug.sh
+
+systemctl restart acpid
+```

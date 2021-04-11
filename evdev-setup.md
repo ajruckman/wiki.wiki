@@ -24,8 +24,10 @@ systemctl restart libvirtd
 ```
 
 ```xml
-<qemu:arg value="-object"/>
-<qemu:arg value="input-linux,id=kbd1,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd,grab_all=on,repeat=on"/>
-<qemu:arg value="-object"/>
-<qemu:arg value="input-linux,id=mouse1,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse"/>
+<qemu:commandline>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=kbd1,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd,grab_all=on,repeat=on"/>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=mouse1,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse"/>
+</qemu:commandline>
 ```

@@ -25,10 +25,10 @@ systemctl restart nbd-server
 # VM XML
 ```bash
 <disk type='network' device='disk'>
-    <driver name="qemu" type="raw"/>
-    <source protocol="nbd" name='win10_2'>
-        <host name="10.90.1.10" port="10809"/>
+    <driver name='qemu' type='raw'/>
+    <source protocol='nbd' name='win10_2'>
+        <host name='10.90.1.10' port='10809'/>
     </source>
-    <target dev="vdc" bus="sata" />
+    <target dev='vdc' bus='sata'/>
 </disk>
 ```

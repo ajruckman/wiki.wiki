@@ -5,6 +5,8 @@
 load-module module-native-protocol-unix auth-group=v socket=/tmp/pulse-socket
 ```
 
+With tips from: https://forum.level1techs.com/t/improving-linux-audio-updated/134511
+
 ```bash
 tee -a /etc/pulse/daemon.conf << END
 exit-idle-time = -1
@@ -13,10 +15,11 @@ high-priority = yes
 realtime-scheduling = yes
 realtime-priority = 9
 
-avoid-resampling = true
-resample-method = speex-float-10
-default-sample-rate = 48000
 default-sample-format = s24le
+default-sample-rate = 48000
+alternate-sample-rate = 44100
+avoid-resampling = true
+resample-method = speex-float-8
 END
 ```
 
@@ -58,7 +61,7 @@ pactl set-sink-mute 0 0
     <qemu:arg value="-device"/>
     <qemu:arg value="hda-micro,audiodev=hda"/>
     <qemu:arg value="-audiodev"/>
-    <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket"/>
+    <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket,out.mixing-engine=off,out.frequency=48000"/>
 </qemu:commandline>
 ```
 
@@ -67,17 +70,16 @@ pactl set-sink-mute 0 0
 Use the settings in `daemon.conf` on the host in the guest.
 
 ```bash
-tee -a /etc/pulse/daemon.conf << END
-exit-idle-time = -1
-
+tee -a ~/.config/pulse/daemon.conf << END
 high-priority = yes
 realtime-scheduling = yes
 realtime-priority = 9
 
-avoid-resampling = true
-resample-method = speex-float-10
-default-sample-rate = 48000
 default-sample-format = s24le
+default-sample-rate = 48000
+alternate-sample-rate = 44100
+avoid-resampling = true
+resample-method = speex-float-8
 END
 ```
 

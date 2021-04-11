@@ -22,7 +22,6 @@ ufw allow from 10.90.1.1 to 10.90.1.10 port 10809 proto tcp
 systemctl restart nbd-server
 ```
 
-
 # VM XML
 ```bash
 <disk type='network' device='disk'>
@@ -32,14 +31,4 @@ systemctl restart nbd-server
     </source>
     <target dev="vdc" bus="sata" />
 </disk>
-```
-
-```bash
-ufw allow from 10.90.1.1 port 10809 to any port 10809 proto tcp
-
-modprobe nbd
-
-qemu-nbd -c /dev/nbd0 -f qcow2 /data/vm/pool0/win10_2.qcow2
-
-qemu-nbd -d /dev/nbd0
 ```

@@ -29,4 +29,7 @@ ExecStart=/opt/systemd-isolate-cpus.sh
 [Install]
 WantedBy=basic.target
 END
+
+systemctl enable isolate-cpus
+systemctl start isolate-cpus
 ```

@@ -1,6 +1,6 @@
 # VM
 ```bash
-apt install nbd server
+apt install nbd-server
 
 tee /etc/nbd-server/conf.d/win10_2.conf << END
 [win10_2]

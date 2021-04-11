@@ -1,0 +1,54 @@
+## Linux guest
+
+Looking Glass kernel module (required for VM-to-VM):
+```bash
+cd LookingGlass/module
+make
+sudo dkms install .
+sudo modprobe kvmfr
+```
+
+Automate creation of `/dev/shm/looking-glass`:
+```bash
+printf "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
+```
+
+Automate permissions for `/dev/kvmfr0`:
+```bash
+printf 'SUBSYSTEM=="kvmfr", OWNER="ajr", GROUP="ajr", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvmfr.rules
+```
+
+Take ownership ourselves for now: 
+```bash
+sudo chown ajr:ajr /dev/kvmfr0
+```
+
+## Host
+```bash
+firewall-cmd --permanent --zone=libvirt --add-rich-rule='rule family="ipv4" source address="10.90.1.0/24" port port="5900" protocol="tcp" accept'
+firewall-cmd --reload
+```
+
+## Windows guest XML
+```xml
+<devices>
+    <shmem name='looking-glass'>
+        <model type='ivshmem-plain'/>
+        <size unit='M'>128</size>
+    </shmem>
+
+    <graphics type="spice" port="5900" autoport="no" listen="0.0.0.0">
+        <listen type="address" address="0.0.0.0"/>
+        <image compression="off"/>
+    </graphics>
+
+    <video>
+        <model type='none'/>
+    </video>
+</devices>
+```
+
+## Connect
+```bash
+looking-glass-client win:autoResize=yes win:dontUpscale=yes win:shrinkOnUpscale=yes win:showFPS=yes input:autoCapture=yes -c 10.90.1.1 -f /dev/kvmfr0
+```

@@ -38,12 +38,14 @@ touch /dev/shm/looking-glass && chown v:v /dev/shm/looking-glass && chmod 0660 /
 ## Windows guest XML
 ```xml
 <devices>
-    <channel type='spicevmc'>
-        <target type='virtio' name='com.redhat.spice.0'/>
+    <console type="pty"/>
+    <channel type="spicevmc">
+        <target type="virtio" name="com.redhat.spice.0"/>
     </channel>
-
-    <redirdev bus='usb' type='spicevmc'/>
-    <redirdev bus='usb' type='spicevmc'/>
+    <redirdev bus="usb" type="spicevmc"/>
+    <redirdev bus="usb" type="spicevmc"/>
+    <input type='mouse' bus='virtio'/>
+    <input type='keyboard' bus='virtio'/>
 
     <shmem name='looking-glass'>
         <model type='ivshmem-plain'/>

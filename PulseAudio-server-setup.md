@@ -37,7 +37,6 @@ pactl -- set-sink-volume 0 50%
 pactl set-sink-mute 0 0
 ```
 
-
 ```xml
 <qemu:commandline>
     <qemu:arg value="-device"/>

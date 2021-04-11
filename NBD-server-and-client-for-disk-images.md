@@ -4,8 +4,9 @@ apt install nbd server
 
 tee /etc/nbd-server/conf.d/win10_2.conf << END
 [win10_2]
-    exportname = /data/vm/win10_2
+    exportname = /data/vm/pool0/win10_2.qcow2
     port = 10809
+    readonly = false
 END
 ```
 

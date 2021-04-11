@@ -51,7 +51,7 @@ pactl set-sink-mute 0 0
 
 ***
 
-## Unmute and set volume whenever headphones are plugged in
+## ~~Unmute and set volume whenever headphones are plugged in~~
 
 ### Warning: this breaks media keys in my VMs! Not recommended!
 

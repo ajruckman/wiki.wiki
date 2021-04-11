@@ -61,7 +61,7 @@ pactl set-sink-mute 0 0
     <qemu:arg value="-device"/>
     <qemu:arg value="hda-micro,audiodev=hda"/>
     <qemu:arg value="-audiodev"/>
-    <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket,out.mixing-engine=off,out.frequency=48000"/>
+    <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket,out.fixed-settings=on,out.mixing-engine=off,out.frequency=48000"/>
 </qemu:commandline>
 ```
 

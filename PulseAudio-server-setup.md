@@ -1,10 +1,23 @@
+## Host setup
+
 `/etc/pulse/default.pa`:
 ```bash
 load-module module-native-protocol-unix auth-group=v socket=/tmp/pulse-socket
 ```
 
 ```bash
-echo exit-idle-time=-1 | tee -a /etc/pulse/daemon.conf
+tee -a /etc/pulse/daemon.conf << END
+exit-idle-time = -1
+
+high-priority = yes
+realtime-scheduling = yes
+realtime-priority = 9
+
+avoid-resampling = true
+resample-method = speex-float-10
+default-sample-rate = 48000
+default-sample-format = s24le
+END
 ```
 
 ```bash
@@ -47,6 +60,25 @@ pactl set-sink-mute 0 0
     <qemu:arg value="-audiodev"/>
     <qemu:arg value="pa,id=hda,server=unix:/tmp/pulse-socket"/>
 </qemu:commandline>
+```
+
+## Guest setup
+
+Use the settings in `daemon.conf` on the host in the guest.
+
+```bash
+tee -a /etc/pulse/daemon.conf << END
+exit-idle-time = -1
+
+high-priority = yes
+realtime-scheduling = yes
+realtime-priority = 9
+
+avoid-resampling = true
+resample-method = speex-float-10
+default-sample-rate = 48000
+default-sample-format = s24le
+END
 ```
 
 ***

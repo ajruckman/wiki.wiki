@@ -66,6 +66,7 @@ systemctl start acpid
 Find the event you want to monitor for by running:
 ```bash
 acpi_listen
+```
 and plugging in headphones; should be `jack/lineout LINEOUT plug`.
 
 ```bash

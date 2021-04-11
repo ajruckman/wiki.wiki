@@ -47,6 +47,21 @@ touch /dev/shm/looking-glass && chown v:v /dev/shm/looking-glass && chmod 0660 /
     <input type='mouse' bus='virtio'/>
     <input type='keyboard' bus='virtio'/>
 
+    <!-- [980 VGA] -->
+    <hostdev mode='subsystem' type='pci' managed='yes'>
+        <driver name='vfio'/>
+        <source>
+            <address domain='0x0000' bus='0x0b' slot='0x0' function='0x0'/>
+        </source>
+    </hostdev>
+    <!-- [980 HDA] -->
+    <hostdev mode='subsystem' type='pci' managed='yes'>
+        <driver name='vfio'/>
+        <source>
+            <address domain='0x0000' bus='0x0b' slot='0x0' function='0x1'/>
+        </source>
+    </hostdev>
+
     <shmem name='looking-glass'>
         <model type='ivshmem-plain'/>
         <size unit='M'>128</size>

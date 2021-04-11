@@ -10,8 +10,14 @@ cgroup_device_acl = [
     "/dev/null", "/dev/full", "/dev/zero",
     "/dev/random", "/dev/urandom",
     "/dev/ptmx", "/dev/kvm",
+    "/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-if01",
     "/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd",
-    "/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse"
+    "/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-if01-event-mouse",
+    "/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-if01-mouse",
+    "/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-if01",
+    "/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse",
+    "/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-if01-event-kbd",
+    "/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-mouse"
 ]
 EOF
 
@@ -29,5 +35,19 @@ systemctl restart libvirtd
     <qemu:arg value="input-linux,id=kbd1,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd,grab_all=on,repeat=on"/>
     <qemu:arg value="-object"/>
     <qemu:arg value="input-linux,id=mouse1,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse"/>
+
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=kbd2,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-if01"/>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=kbd3,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-if01-event-mouse"/>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=kbd4,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-if01-mouse"/>
+
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=mouse2,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-if01"/>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=mouse3,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-if01-event-kbd"/>
+    <qemu:arg value="-object"/>
+    <qemu:arg value="input-linux,id=mouse4,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-mouse"/>
 </qemu:commandline>
 ```

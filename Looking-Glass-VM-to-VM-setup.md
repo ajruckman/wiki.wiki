@@ -8,11 +8,6 @@ sudo dkms install .
 sudo modprobe kvmfr
 ```
 
-Automate creation of `/dev/shm/looking-glass`:
-```bash
-printf "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
-```
-
 Automate permissions for `/dev/kvmfr0`:
 ```bash
 printf 'SUBSYSTEM=="kvmfr", OWNER="ajr", GROUP="ajr", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvmfr.rules
@@ -24,14 +19,32 @@ sudo chown ajr:ajr /dev/kvmfr0
 ```
 
 ## Host
+Allow Spice through firewall:
 ```bash
 firewall-cmd --permanent --zone=libvirt --add-rich-rule='rule family="ipv4" source address="10.90.1.0/24" port port="5900" protocol="tcp" accept'
 firewall-cmd --reload
 ```
 
+Automate creation of `/dev/shm/looking-glass`:
+```bash
+printf "f\t/dev/shm/looking-glass\t0660\tv\tv\t-" | tee /etc/tmpfiles.d/looking-glass.conf
+```
+
+Create `/dev/shm/looking-glass` ourselves for now:
+```bash
+touch /dev/shm/looking-glass && chown v:v /dev/shm/looking-glass && chmod 0660 /dev/shm/looking-glass
+```
+
 ## Windows guest XML
 ```xml
 <devices>
+    <channel type='spicevmc'>
+        <target type='virtio' name='com.redhat.spice.0'/>
+    </channel>
+
+    <redirdev bus='usb' type='spicevmc'/>
+    <redirdev bus='usb' type='spicevmc'/>
+
     <shmem name='looking-glass'>
         <model type='ivshmem-plain'/>
         <size unit='M'>128</size>
@@ -45,6 +58,16 @@ firewall-cmd --reload
     <video>
         <model type='none'/>
     </video>
+</devices>
+```
+
+## Linux guest XML
+```xml
+<devices>
+    <shmem name='looking-glass'>
+        <model type='ivshmem-plain'/>
+        <size unit='M'>128</size>
+    </shmem>
 </devices>
 ```
 

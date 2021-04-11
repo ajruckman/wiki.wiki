@@ -4,7 +4,7 @@ apt install nbd-server
 
 tee /etc/nbd-server/conf.d/win10_2.conf << END
 [win10_2]
-    exportname = /data/vm/pool0/win10_2.qcow2
+    exportname = /data/vm/pool0/win10_2.raw
     port = 10809
     readonly = false
 END
@@ -23,12 +23,15 @@ systemctl restart nbd-server
 ```
 
 
-# Host
+# VM XML
 ```bash
-mkdir /opt/vm/remote
-chown v:v /opt/vm/remote
-
-
+<disk type='network' device='disk'>
+    <driver name="qemu" type="raw"/>
+    <source protocol="nbd" name='win10_2'>
+        <host name="10.90.1.10" port="10809"/>
+    </source>
+    <target dev="vdc" bus="sata" />
+</disk>
 ```
 
 

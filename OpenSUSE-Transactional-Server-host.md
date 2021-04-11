@@ -14,7 +14,7 @@ usermod -a -G wheel ajr
 ## Install VFIO packages, `htop`, `pulseaudio`, `libhugetlbfs`, and `nbd`
 
 ```bash
-transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools qemu-audio-pa htop pulseaudio libhugetlbfs nbd
+transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools qemu-nbd qemu-audio-pa htop pulseaudio libhugetlbfs
 ```
 
 \> `reboot`

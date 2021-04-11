@@ -15,6 +15,9 @@ sudo systemctl set-property --runtime -- system.slice AllowedCPUs=0-11
 sudo systemctl set-property --runtime -- init.scope   AllowedCPUs=0-11
 END
 
+chmod +x systemd-isolate-cpus.sh
+chmod +x systemd-deisolate-cpus.sh
+
 tee /etc/systemd/system/isolate-cpus.service << END
 [Unit]
 Description=Restrict CPUs available to systemd processes

@@ -34,23 +34,6 @@ systemctl restart nbd-server
 </disk>
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```bash
 ufw allow from 10.90.1.1 port 10809 to any port 10809 proto tcp
 
@@ -59,10 +42,4 @@ modprobe nbd
 qemu-nbd -c /dev/nbd0 -f qcow2 /data/vm/pool0/win10_2.qcow2
 
 qemu-nbd -d /dev/nbd0
-```
-
-```
-modprobe nbd
-
-nbd-client 10.90.1.10 10809 /dev/nbd0 -persist
 ```

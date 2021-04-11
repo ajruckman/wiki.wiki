@@ -1,7 +1,7 @@
 Get the IDs of the inputs you wish to use with evdev. For example:
 ```
-    /dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd
-    /dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse
+/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd
+/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse
 ```
 
 ```bash

@@ -29,6 +29,10 @@ echo autospawn = no | tee -a /etc/pulse/client.conf
 ```
 
 ```bash
+printf "v\t-\tnice\t-11" | tee /etc/security/limits.d/v-pulseaudio.conf
+```
+
+```bash
 tee /etc/systemd/system/v-pulseaudio.service << END
 [Unit]
 Description=PulseAudio sound server for v

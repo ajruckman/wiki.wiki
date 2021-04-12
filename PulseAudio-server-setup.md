@@ -14,6 +14,7 @@ exit-idle-time = -1
 high-priority = yes
 realtime-scheduling = yes
 realtime-priority = 9
+nice-level = -11
 
 default-sample-format = s24le
 default-sample-rate = 48000
@@ -78,6 +79,7 @@ tee -a ~/.config/pulse/daemon.conf << END
 high-priority = yes
 realtime-scheduling = yes
 realtime-priority = 9
+nice-level = -11
 
 default-sample-format = s24le
 default-sample-rate = 48000

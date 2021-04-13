@@ -45,7 +45,6 @@ tee /etc/systemd/system/v-pulseaudio.service << END
 Description=PulseAudio sound server for v
 
 [Service]
-User=v
 ExecStart=/bin/bash /opt/v-pulseaudio.sh
 Restart=on-failure
 

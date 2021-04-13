@@ -33,6 +33,8 @@ tee /opt/v-pulseaudio.sh << END
 #!/bin/bash
 /usr/bin/chrt -rr 9 /usr/bin/nice -11 /usr/bin/pulseaudio
 END
+
+chmod +x /opt/v-pulseaudio.sh
 ```
 
 ```bash

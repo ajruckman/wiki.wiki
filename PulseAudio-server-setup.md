@@ -25,7 +25,7 @@ echo autospawn = no | tee -a /etc/pulse/client.conf
 ```
 
 ```bash
-printf "v\t-\trtprio\t99\nv\t-\tnice\t-11" | tee /etc/security/limits.d/v-pulseaudio.conf
+printf "v\t-\trtprio\t99\nv\t-\tnice\t-11\n" | tee /etc/security/limits.d/v-pulseaudio.conf
 ```
 
 ```bash

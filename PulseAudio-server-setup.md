@@ -11,11 +11,6 @@ With tips from: https://forum.level1techs.com/t/improving-linux-audio-updated/13
 tee -a /etc/pulse/daemon.conf << END
 exit-idle-time = -1
 
-high-priority = yes
-realtime-scheduling = yes
-realtime-priority = 9
-nice-level = -11
-
 default-sample-format = s24le
 default-sample-rate = 48000
 alternate-sample-rate = 44100
@@ -30,7 +25,7 @@ echo autospawn = no | tee -a /etc/pulse/client.conf
 ```
 
 ```bash
-printf "v\t-\tnice\t-11" | tee /etc/security/limits.d/v-pulseaudio.conf
+printf "v\t-\trtprio\t9" | tee /etc/security/limits.d/v-pulseaudio.conf
 ```
 
 ```bash
@@ -40,7 +35,7 @@ Description=PulseAudio sound server for v
 
 [Service]
 User=v
-ExecStart=/usr/bin/pulseaudio
+ExecStart=/usr/bin/chrt -rr 9 /usr/bin/pulseaudio
 Restart=on-failure
 
 [Install]

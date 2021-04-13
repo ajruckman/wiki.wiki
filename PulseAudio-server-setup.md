@@ -31,7 +31,9 @@ printf "v\t-\trtprio\t9\nv\t-\tnice\t-11\n" | tee /etc/security/limits.d/v-pulse
 ```bash
 tee /opt/v-pulseaudio.sh << END
 #!/bin/bash
+su - v << END2
 /usr/bin/chrt -rr 9 /usr/bin/nice -11 /usr/bin/pulseaudio
+END2
 END
 
 chmod +x /opt/v-pulseaudio.sh

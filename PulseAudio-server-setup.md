@@ -29,13 +29,20 @@ printf "v\t-\trtprio\t9\nv\t-\tnice\t-11\n" | tee /etc/security/limits.d/v-pulse
 ```
 
 ```bash
+tee /opt/v-pulseaudio.sh << END
+#!/bin/bash
+/usr/bin/chrt -rr 9 /usr/bin/nice -11 /usr/bin/pulseaudio
+END
+```
+
+```bash
 tee /etc/systemd/system/v-pulseaudio.service << END
 [Unit]
 Description=PulseAudio sound server for v
 
 [Service]
 User=v
-ExecStart=/usr/bin/chrt -rr 9 /usr/bin/pulseaudio
+ExecStart=/bin/bash /opt/v-pulseaudio.sh
 Restart=on-failure
 
 [Install]

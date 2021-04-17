@@ -49,8 +49,8 @@ systemctl start  v-pulseaudio.service
 usermod -a -G audio v
 su - v
 pacmd list-sinks
-pactl set-sink-volume 0 50%
-pactl set-sink-mute 0 0
+pactl set-sink-volume @DEFAULT_SINK@ 50%
+pactl set-sink-mute @DEFAULT_SINK@ 0
 ```
 
 ```xml

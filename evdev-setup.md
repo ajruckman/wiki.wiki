@@ -45,8 +45,10 @@ I'm not sure why other guides say to add `grab_all=on,repeat=on` to the keyboard
     </qemu:commandline>
 ```
 
+On second guess, use same args but replace `ctrl-ctrl` toggle keys with `alt-alt`:
+```xml
         <qemu:arg value="-object"/>
         <qemu:arg value="input-linux,id=kbd1,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-kbd,grab_all=on,repeat=on,grab-toggle=alt-alt"/>
         <qemu:arg value="-object"/>
         <qemu:arg value="input-linux,id=kbd2,evdev=/dev/input/by-id/usb-Dell_Dell_Wired_Multimedia_Keyboard-event-if01,grab_all=on,repeat=on,grab-toggle=alt-alt"/>
-
+```

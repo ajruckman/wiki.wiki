@@ -41,7 +41,7 @@ I'm not sure why other guides say to add `grab_all=on,repeat=on` to the keyboard
         <qemu:arg value="-object"/>
         <qemu:arg value="input-linux,id=mouse2,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-if01"/>
         <qemu:arg value="-object"/>
-        <qemu:arg value="input-linux,id=mouse3,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-if01-event-kbd,grab_all=on,repeat=on"/>
+        <qemu:arg value="input-linux,id=mouse3,evdev=/dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-if01-event-kbd,grab_all=on,repeat=on,grab-toggle=ctrl-ctrl"/>
     </qemu:commandline>
 ```
 

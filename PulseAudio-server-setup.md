@@ -11,11 +11,11 @@ With tips from: https://forum.level1techs.com/t/improving-linux-audio-updated/13
 tee -a /etc/pulse/daemon.conf << END
 exit-idle-time = -1
 
-default-sample-format = s32le
+default-sample-format = s24le
 default-sample-rate = 44100
 alternate-sample-rate = 48000
 avoid-resampling = true
-resample-method = soxr-vhq
+resample-method = speex-float-10
 END
 ```
 
@@ -25,7 +25,7 @@ echo autospawn = no | tee -a /etc/pulse/client.conf
 ```
 
 ```bash
-printf "v\t-\trtprio\t90\n" | tee /etc/security/limits.d/v-pulseaudio.conf
+printf "v\t-\trtprio\t90\nv\t-\tnice\t-15\n" | tee /etc/security/limits.d/v-pulseaudio.conf
 ```
 
 ```bash
@@ -34,7 +34,7 @@ tee /etc/systemd/system/v-pulseaudio.service << END
 Description=PulseAudio sound server for v
 
 [Service]
-ExecStart=/usr/bin/su - v -c '/usr/bin/chrt -rr 90 /usr/bin/pulseaudio'
+ExecStart=/usr/bin/su - v -c '/usr/bin/chrt -rr 90 /usr/bin/nice -15 /usr/bin/pulseaudio'
 Restart=on-failure
 
 [Install]
@@ -75,11 +75,11 @@ realtime-scheduling = yes
 realtime-priority = 9
 nice-level = -11
 
-default-sample-format = s32le
+default-sample-format = s24le
 default-sample-rate = 44100
 alternate-sample-rate = 48000
 avoid-resampling = true
-resample-method = soxr-vhq
+resample-method = speex-float-10
 END
 ```
 

@@ -44,6 +44,10 @@ done
 EOF
 
 chmod +x /opt/v-pulseaudio-prior.sh
+
+tee /etc/cron.d/v-pulseaudio-prior.sh << END
+* * * * * /opt/v-pulseaudio-prior.sh
+END
 ```
 
 ```bash
@@ -58,27 +62,11 @@ Restart=on-failure
 [Install]
 WantedBy=sound.target
 END
-
-tee /etc/systemd/system/v-pulseaudio-prior.service << END
-[Unit]
-Description=Change the PulseAudio daemon's realtime priority and niceness
-After=v-pulseaudio.service
-DefaultDependencies=no
-
-[Service]
-Type=oneshot
-ExecStart=/opt/v-pulseaudio-prior.sh
-
-[Install]
-WantedBy=basic.target
-END
 ```
 
 ```bash
 systemctl enable v-pulseaudio.service
 systemctl start  v-pulseaudio.service
-systemctl enable v-pulseaudio-prior.service
-systemctl start  v-pulseaudio-prior.service
 ```
 
 ```

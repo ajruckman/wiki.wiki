@@ -34,17 +34,45 @@ printf "v\t-\trtprio\t90\nv\t-\tnice\t-15\n" | tee /etc/security/limits.d/v-puls
 ```
 
 ```bash
+tee /opt/v-pulseaudio-prior.sh << END
+#!/bin/bash
+
+for pid in $(ps -eLwwo args,lwp | grep '^/usr/bin/pulseaudio' | awk '{$2=$2};1'  | cut -d ' ' -f 2); do
+    chrt --fifo 90 $pid
+    renice -n -15 $pid
+done
+END
+```
+
+```bash
 tee /etc/systemd/system/v-pulseaudio.service << END
 [Unit]
 Description=PulseAudio sound server for v
 
 [Service]
-ExecStart=/usr/bin/su - v -c '/usr/bin/chrt --fifo 90 /usr/bin/nice -15 /usr/bin/pulseaudio'
+ExecStart=/usr/bin/su - v -c '/usr/bin/pulseaudio'
 Restart=on-failure
 
 [Install]
 WantedBy=sound.target
 END
+
+tee /etc/systemd/system/v-pulseaudio-prior.service << END
+[Unit]
+Description=Change the PulseAudio daemon's realtime priority and niceness
+After=v-pulseaudio.service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/opt/v-pulseaudio-prior.sh
+
+[Install]
+WantedBy=basic.target
+END
+```bash
+
+```
 
 systemctl enable v-pulseaudio.service
 systemctl start  v-pulseaudio.service

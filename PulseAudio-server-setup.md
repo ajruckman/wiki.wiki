@@ -11,7 +11,7 @@ With tips from: https://forum.level1techs.com/t/improving-linux-audio-updated/13
 tee -a /etc/pulse/daemon.conf << END
 exit-idle-time = -1
 
-default-sample-format = s24le
+default-sample-format = float32le
 default-sample-rate = 44100
 alternate-sample-rate = 48000
 avoid-resampling = true
@@ -75,7 +75,7 @@ realtime-scheduling = yes
 realtime-priority = 9
 nice-level = -11
 
-default-sample-format = s24le
+default-sample-format = float32le
 default-sample-rate = 44100
 alternate-sample-rate = 48000
 avoid-resampling = true

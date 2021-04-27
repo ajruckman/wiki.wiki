@@ -45,7 +45,7 @@ EOF
 
 chmod +x /opt/v-pulseaudio-prior.sh
 
-(crontab -l 2>/dev/null; echo "*/5 * * * * /opt/v-pulseaudio-prior.sh") | crontab -
+(crontab -l 2>/dev/null; echo "* * * * * /opt/v-pulseaudio-prior.sh") | crontab -
 ```
 
 ```bash

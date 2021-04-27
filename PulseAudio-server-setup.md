@@ -70,12 +70,13 @@ ExecStart=/opt/v-pulseaudio-prior.sh
 [Install]
 WantedBy=basic.target
 END
-```bash
-
 ```
 
+```bash
 systemctl enable v-pulseaudio.service
 systemctl start  v-pulseaudio.service
+systemctl enable v-pulseaudio-prior.service
+systemctl start  v-pulseaudio-prior.service
 ```
 
 ```

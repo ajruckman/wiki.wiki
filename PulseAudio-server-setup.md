@@ -76,10 +76,9 @@ Use the settings in `daemon.conf` on the host in the guest.
 ```bash
 tee -a ~/.config/pulse/daemon.conf << END
 high-priority = yes
-nice-level = -15
 realtime-scheduling = yes
-realtime-priority = 90
-
+realtime-priority = 9
+nice-level = -11
 
 default-sample-format = float32le
 default-sample-rate = 44100

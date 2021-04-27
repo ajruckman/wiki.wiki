@@ -25,7 +25,7 @@ echo autospawn = no | tee -a /etc/pulse/client.conf
 ```
 
 ```bash
-printf "v\t-\trtprio\t9\nv\t-\tnice\t-11\n" | tee /etc/security/limits.d/v-pulseaudio.conf
+printf "v\t-\trtprio\t90\n" | tee /etc/security/limits.d/v-pulseaudio.conf
 ```
 
 ```bash
@@ -34,7 +34,7 @@ tee /etc/systemd/system/v-pulseaudio.service << END
 Description=PulseAudio sound server for v
 
 [Service]
-ExecStart=/usr/bin/su - v -c '/usr/bin/chrt -rr 9 /usr/bin/nice -11 /usr/bin/pulseaudio'
+ExecStart=/usr/bin/su - v -c '/usr/bin/chrt -rr 90 /usr/bin/pulseaudio'
 Restart=on-failure
 
 [Install]

@@ -39,7 +39,7 @@ tee /etc/systemd/system/v-pulseaudio.service << END
 Description=PulseAudio sound server for v
 
 [Service]
-ExecStart=/usr/bin/su - v -c '/usr/bin/chrt -rr 90 /usr/bin/nice -15 /usr/bin/pulseaudio'
+ExecStart=/usr/bin/su - v -c '/usr/bin/chrt --fifo 90 /usr/bin/nice -15 /usr/bin/pulseaudio'
 Restart=on-failure
 
 [Install]

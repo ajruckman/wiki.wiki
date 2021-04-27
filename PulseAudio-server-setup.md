@@ -11,6 +11,11 @@ With tips from: https://forum.level1techs.com/t/improving-linux-audio-updated/13
 tee -a /etc/pulse/daemon.conf << END
 exit-idle-time = -1
 
+high-priority = yes
+nice-level = -15
+realtime-scheduling = yes
+realtime-priority = 90
+
 default-sample-format = float32le
 default-sample-rate = 44100
 alternate-sample-rate = 48000
@@ -71,9 +76,10 @@ Use the settings in `daemon.conf` on the host in the guest.
 ```bash
 tee -a ~/.config/pulse/daemon.conf << END
 high-priority = yes
+nice-level = -15
 realtime-scheduling = yes
-realtime-priority = 9
-nice-level = -11
+realtime-priority = 90
+
 
 default-sample-format = float32le
 default-sample-rate = 44100

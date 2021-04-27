@@ -38,7 +38,7 @@ tee /opt/v-pulseaudio-prior.sh << EOF
 #!/bin/bash
 
 for pid in \$(ps -eLwwo args,lwp | grep '^/usr/bin/pulseaudio' | awk '{\$2=\$2};1'  | cut -d ' ' -f 2); do
-    chrt --fifo 90 -p \$pid
+    chrt -p --fifo 90 \$pid
     renice -n -15 \$pid
 done
 EOF

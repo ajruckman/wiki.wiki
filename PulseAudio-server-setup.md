@@ -34,14 +34,14 @@ printf "v\t-\trtprio\t90\nv\t-\tnice\t-15\n" | tee /etc/security/limits.d/v-puls
 ```
 
 ```bash
-tee /opt/v-pulseaudio-prior.sh << END
+cat > /opt/v-pulseaudio-prior.sh << EOF
 #!/bin/bash
 
-for pid in \$\(ps -eLwwo args,lwp \| grep \'\^/usr/bin/pulseaudio\' \| awk \'\{\$2=\$2\}\;1\'  \| cut -d \' \' -f 2\); do
+for pid in \$(ps -eLwwo args,lwp | grep '^/usr/bin/pulseaudio' | awk '{$2=$2};1'  | cut -d ' ' -f 2); do
     chrt --fifo 90 $pid
     renice -n -15 $pid
 done
-END
+EOF
 
 chmod +x /opt/v-pulseaudio-prior.sh
 ```

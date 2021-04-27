@@ -42,6 +42,8 @@ for pid in $(ps -eLwwo args,lwp | grep '^/usr/bin/pulseaudio' | awk '{$2=$2};1' 
     renice -n -15 $pid
 done
 END
+
+chmod +x /opt/v-pulseaudio-prior.sh
 ```
 
 ```bash

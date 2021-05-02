@@ -4,3 +4,12 @@ vim /etc/default/grub:
 `transactional-update grub.cfg`
 
 `transactional-update --continue pkg in kdump kexec-tools makedumpfile`
+
+
+***
+
+On Ubuntu:
+
+`sudo apt install linux-crashdump`
+
+-> Choose Yes for both prompts.

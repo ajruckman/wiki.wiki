@@ -12,4 +12,4 @@ On Ubuntu:
 
 `sudo apt install linux-crashdump`
 
--> Choose Yes for both prompts.
+\> Choose Yes for both prompts.

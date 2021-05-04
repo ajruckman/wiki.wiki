@@ -17,6 +17,12 @@ usermod -a -G wheel ajr
 transactional-update pkg in libvirt libvirt-client libvirt-daemon qemu qemu-kvm qemu-ovmf-x86_64 qemu-tools qemu-audio-pa htop pulseaudio libhugetlbfs
 ```
 
+## Disable automatic software upgrades and reboots
+```bash
+systemctl disable --now rebootmgr.service
+systemctl disable --now transactional-update.timer
+```
+
 \> `reboot`
 
 ```bash

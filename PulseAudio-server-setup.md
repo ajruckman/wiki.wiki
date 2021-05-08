@@ -58,7 +58,7 @@ ExecStart=/usr/bin/su - v -c '/usr/bin/pulseaudio'
 Restart=on-failure
 
 [Install]
-WantedBy=sound.target
+WantedBy=sound.target,libvirtd.service
 END
 ```
 

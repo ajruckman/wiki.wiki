@@ -1,4 +1,13 @@
 ```bash
+apt install acl
+
+/etc/fstab:
+-----
+defaults,acl
+-----
+```
+
+```bash
 groupadd -g 500 crypto
 useradd  -u 500 -m crypto
 

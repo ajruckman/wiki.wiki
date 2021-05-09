@@ -1,5 +1,5 @@
 ```bash
-apt install acl
+apt install acl unzip
 
 /etc/fstab:
 -----
@@ -23,4 +23,33 @@ chmod g+s /opt/oe
 setfacl -R -b /opt/oe
 setfacl -R -d -m user:crypto:rwx,group:crypto:rwx /opt/oe
 setfacl -R    -m user:crypto:rwx,group:crypto:rwx /opt/oe
+```
+
+```bash
+cd /opt/oe
+wget https://github.com/openethereum/openethereum/releases/download/v3.2.5/openethereum-linux-v3.2.5.zip
+unzip openethereum-linux-v3.2.5.zip
+```
+
+```bash
+tee /etc/systemd/system/openethereum.service << END
+[Unit]
+Description=OpenEthereum Daemon
+After=network.target
+
+[Service]
+User=crypto
+Group=crypto
+ExecStart=/usr/bin/openethereum -d /opt/oe/data --ws-hosts=127.0.0.1
+Restart=on-failure
+
+KillSignal=SIGTERM
+TimeoutStopSec=300
+
+[Install]
+WantedBy=default.target
+END
+
+systemctl enable openethereum.service
+systemctl start  openethereum.service
 ```

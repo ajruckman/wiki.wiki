@@ -15,10 +15,10 @@ usermod -a -G crypto dmz3admin
 
 mkdir /opt/oe
 
-chown v:v /opt/crypto
-chmod g+s /opt/crypto
+chown v:v /opt/oe
+chmod g+s /opt/oe
 
 setfacl -R -b /opt/crypto
-setfacl -R -d -m user:v:rwx,group:crypto:rwx /opt/crypto
-setfacl -R    -m user:v:rwx,group:crypto:rwx /opt/crypto
+setfacl -R -d -m user:v:rwx,group:crypto:rwx /opt/oe
+setfacl -R    -m user:v:rwx,group:crypto:rwx /opt/oe
 ```

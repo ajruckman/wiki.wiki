@@ -8,7 +8,8 @@ defaults,acl
 ```
 
 ```bash
-useradd -u 500 -g 500 -m crypto
+groupadd -g 500 crypto
+useradd  -u 500 -g 500 -m crypto
 
 usermod -a -G crypto dmz3admin
 

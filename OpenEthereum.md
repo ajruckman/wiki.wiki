@@ -19,6 +19,6 @@ chown v:v /opt/crypto
 chmod g+s /opt/crypto
 
 setfacl -R -b /opt/crypto
-setfacl -R -d -m user:v:rwx,group:v:rwx /opt/crypto
-setfacl -R    -m user:v:rwx,group:v:rwx /opt/crypto
+setfacl -R -d -m user:v:rwx,group:crypto:rwx /opt/crypto
+setfacl -R    -m user:v:rwx,group:crypto:rwx /opt/crypto
 ```

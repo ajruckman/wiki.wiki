@@ -11,6 +11,8 @@ defaults,acl
 groupadd -g 500 crypto
 useradd  -u 500 -g 500 -m crypto
 
+chsh --shell /bin/bash crypto
+
 usermod -a -G crypto dmz3admin
 
 mkdir /opt/oe

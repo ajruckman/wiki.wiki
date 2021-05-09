@@ -40,7 +40,7 @@ After=network.target
 [Service]
 User=crypto
 Group=crypto
-ExecStart=/opt/oe/openethereum -d /opt/oe/data --ws-hosts=127.0.0.1
+ExecStart=/opt/oe/openethereum -d /opt/oe/data --allow-ips=public --ws-hosts=127.0.0.1
 Restart=on-failure
 
 KillSignal=SIGTERM

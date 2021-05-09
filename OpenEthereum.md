@@ -1,3 +1,4 @@
+```bash
 groupadd -g 500 crypto
 useradd  -u 500 -m crypto
 
@@ -11,3 +12,4 @@ chmod g+s /opt/crypto
 setfacl -R -b /opt/crypto
 setfacl -R -d -m user:v:rwx,group:v:rwx /opt/crypto
 setfacl -R    -m user:v:rwx,group:v:rwx /opt/crypto
+```

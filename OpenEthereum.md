@@ -15,7 +15,7 @@ usermod -a -G crypto dmz3admin
 
 mkdir /opt/oe
 
-chown v:v /opt/oe
+chown crypto:crypto /opt/oe
 chmod g+s /opt/oe
 
 setfacl -R -b /opt/crypto

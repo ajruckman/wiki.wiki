@@ -10,7 +10,7 @@ tee /etc/nbd-server/conf.d/win10_2.conf << END
 END
 
 tee /etc/nbd-server/conf.d/win10_srv.conf << END
-[win10_2]
+[win10_srv]
     exportname = /data/vm/pool0/win10_srv.raw
     port = 10809
     readonly = false

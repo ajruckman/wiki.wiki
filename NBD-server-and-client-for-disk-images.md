@@ -8,6 +8,13 @@ tee /etc/nbd-server/conf.d/win10_2.conf << END
     port = 10809
     readonly = false
 END
+
+tee /etc/nbd-server/conf.d/win10_srv.conf << END
+[win10_2]
+    exportname = /data/vm/pool0/win10_srv.raw
+    port = 10809
+    readonly = false
+END
 ```
 
 `/etc/nbd-server/config`:

@@ -53,3 +53,59 @@ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key a
 apt-get update
 apt-get -y install postgresql
 ```
+
+```bash
+echo "listen_addresses = '*'" >> /etc/postgresql/12/main/postgresql.conf
+echo "host    all             all             0.0.0.0/0               md5" >> /etc/postgresql/12/main/pg_hba.conf
+systemctl restart postgresql
+```
+
+```bash
+sudo -u postgres psql
+create database db1;
+create user db1mgr with encrypted password 'replaceme';
+grant all on database db1 to db1mgr;
+exit
+
+sudo -u postgres psql db1
+```
+
+```sql
+-- From: https://dba.stackexchange.com/a/117661
+--       https://stackoverflow.com/a/28849656/9911189
+
+-- Create users for new schema
+CREATE USER wwts_mgr WITH ENCRYPTED PASSWORD 'asdf' INHERIT;
+CREATE USER wwts_usr WITH ENCRYPTED PASSWORD '1234' INHERIT;
+CREATE USER wwts_ro  WITH ENCRYPTED PASSWORD '!@#$' INHERIT;
+
+GRANT wwts_usr TO wwts_mgr;
+GRANT wwts_ro  TO wwts_usr;
+
+GRANT CONNECT ON DATABASE tnpgispprd TO wwts_ro; -- others inherit
+
+-- Create new schema
+\connect tnpgispprd
+
+CREATE SCHEMA wwts AUTHORIZATION wwts_mgr;
+
+SET search_path = wwts;
+
+-- These are not inheritable
+ALTER ROLE wwts_mgr IN DATABASE tnpgispprd SET search_path = wwts;
+ALTER ROLE wwts_usr IN DATABASE tnpgispprd SET search_path = wwts;
+ALTER ROLE wwts_ro  IN DATABASE tnpgispprd SET search_path = wwts;
+
+GRANT CREATE ON SCHEMA wwts TO wwts_mgr;
+GRANT USAGE  ON SCHEMA wwts TO wwts_ro ; -- wwts_usr inherits
+
+-- Set default privileges
+-- -> Read only
+ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT SELECT ON TABLES TO wwts_ro;
+
+-- -> Read/write
+ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT INSERT, UPDATE, DELETE, TRUNCATE ON TABLES TO wwts_usr;
+
+-- -> Read/write for sequences
+ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO wwts_usr;
+```

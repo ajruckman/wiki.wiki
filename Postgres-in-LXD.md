@@ -110,3 +110,8 @@ ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT INSERT, UPDATE, DELETE, TRUNCAT
 -- -> Read/write for sequences
 ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO wwts_usr;
 ```
+
+```bash
+lxc config device add pg0 port5432tcp proxy listen=tcp:0.0.0.0:5432 connect=tcp:127.0.0.1:5432
+ufw allow 5432/tcp
+```

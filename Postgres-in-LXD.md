@@ -44,6 +44,7 @@ network:
             nameservers:
                 addresses: [9.9.9.9]
 END
+netplan apply
 
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 

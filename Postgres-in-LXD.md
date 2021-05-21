@@ -40,10 +40,11 @@ lxc config device set pg0 eth0 ipv4.address 10.90.10.10
 ```bash
 lxc exec pg0 -- /bin/bash
 
+echo net.ipv6.conf.eth0.disable_ipv6=1 | tee /etc/sysctl.d/50-eth0-no-ipv6.conf
+sysctl -w net.ipv6.conf.eth0.disable_ipv6=1
+
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-
 wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
-
 apt-get update
 apt-get -y install postgresql
 ```

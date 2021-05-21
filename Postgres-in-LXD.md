@@ -23,8 +23,6 @@ cluster: null
 
 ```bash
 lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 ipv6.address=none
-ufw allow in on net0
-ufw allow out on net0
 
 sudo ufw allow in on net0
 sudo ufw route allow in on net0

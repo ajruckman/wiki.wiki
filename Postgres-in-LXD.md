@@ -106,6 +106,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT SELECT ON TABLES TO wwts_ro;
 -- -> Read/write
 ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT INSERT, UPDATE, DELETE, TRUNCATE ON TABLES TO wwts_usr;
 
--- -> Read/write for sequencestnp
+-- -> Read/write for sequences
 ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO wwts_usr;
 ```

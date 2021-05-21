@@ -38,6 +38,7 @@ lxc storage create pool0 dir source=/opt/cont/pool0
 lxc launch ubuntu:20.04 pg0 -s pool0
 lxc network attach net0 pg0 eth0
 lxc config device set pg0 eth0 ipv4.address 10.90.10.10
+lxc restart pg0
 ```
 
 ```bash

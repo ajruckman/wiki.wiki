@@ -1,0 +1,42 @@
+```
+user@server:home# lxd init
+Would you like to use LXD clustering? (yes/no) [default=no]: 
+Do you want to configure a new storage pool? (yes/no) [default=yes]: no
+Would you like to connect to a MAAS server? (yes/no) [default=no]: 
+Would you like to create a new local network bridge? (yes/no) [default=yes]: no
+Would you like to configure LXD to use an existing bridge or host interface? (yes/no) [default=no]: 
+Would you like the LXD server to be available over the network? (yes/no) [default=no]: 
+Would you like stale cached images to be updated automatically? (yes/no) [default=yes] no
+Would you like a YAML "lxd init" preseed to be printed? (yes/no) [default=no]: yes
+config:
+  images.auto_update_interval: "0"
+networks: []
+storage_pools: []
+profiles:
+- config: {}
+  description: ""
+  devices: {}
+  name: default
+projects: []
+cluster: null
+```
+
+```bash
+lxc network create net0 --type=bridge
+
+mkdir /opt/cont/pool0
+lxc storage create pool0 dir source=/opt/cont/pool0
+
+lxc launch ubuntu:20.04 pg0 -n net0 -s pool0
+```
+
+```bash
+lxc exec pg0 -- /bin/bash
+
+sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
+
+apt-get update
+apt-get -y install postgresql
+```

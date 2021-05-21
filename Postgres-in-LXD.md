@@ -26,6 +26,9 @@ lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 i
 ufw allow in on net0
 ufw allow out on net0
 
+sudo ufw allow in on net0
+sudo ufw route allow in on net0
+
 echo net.ipv6.conf.all.disable_ipv6=1 | tee -a /etc/sysctl.conf
 echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
 sysctl -w net.ipv6.conf.all.disable_ipv6=1

@@ -22,29 +22,18 @@ cluster: null
 ```
 
 ```bash
-lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 ipv4.dhcp=false ipv6.address=none
+lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 ipv6.address=none
 
 mkdir /opt/cont/pool0
 lxc storage create pool0 dir source=/opt/cont/pool0
 
-lxc launch ubuntu:20.04 pg0 -n net0 -s pool0
+lxc launch ubuntu:20.04 pg0 -s pool0
+lxc network attach net0 pg0 eth0
+lxc config device set pg0 eth0 ipv4.address 10.90.10.10
 ```
 
 ```bash
 lxc exec pg0 -- /bin/bash
-
-tee /etc/netplan/50-cloud-init.yaml << END
-network:
-    version: 2
-    ethernets:
-        eth0:
-            dhcp4: false
-            addresses: [10.90.10.10/24]
-            gateway4: 10.90.10.1
-            nameservers:
-                addresses: [9.9.9.9]
-END
-netplan apply
 
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 

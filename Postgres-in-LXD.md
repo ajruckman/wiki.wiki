@@ -26,6 +26,9 @@ lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 i
 ufw allow in on net0
 ufw allow out on net0
 
+echo net.ipv6.conf.net0.disable_ipv6=1 | tee /etc/sysctl.d/50-net0-no-ipv6.conf
+sysctl -w net.ipv6.conf.net0.disable_ipv6=1
+
 mkdir /opt/cont/pool0
 lxc storage create pool0 dir source=/opt/cont/pool0
 

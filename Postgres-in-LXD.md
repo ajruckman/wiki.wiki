@@ -33,6 +33,18 @@ lxc launch ubuntu:20.04 pg0 -n net0 -s pool0
 ```bash
 lxc exec pg0 -- /bin/bash
 
+tee /etc/netplan/50-cloud-init.yaml << END
+network:
+    version: 2
+    ethernets:
+        eth0:
+            dhcp4: false
+            addresses: [10.90.10.10/24]
+            gateway4: 10.90.10.1
+            nameservers:
+                addresses: [9.9.9.9]
+END
+
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 
 wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -

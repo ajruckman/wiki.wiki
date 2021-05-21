@@ -62,12 +62,12 @@ systemctl restart postgresql
 
 ```bash
 sudo -u postgres psql
-create database db1;
-create user db1mgr with encrypted password 'replaceme';
-grant all on database db1 to db1mgr;
+create database db0;
+create user db0mgr with encrypted password 'replaceme';
+grant all on database db0 to db0mgr;
 exit
 
-sudo -u postgres psql db1
+sudo -u postgres psql db0
 ```
 
 ```sql
@@ -82,19 +82,19 @@ CREATE USER wwts_ro  WITH ENCRYPTED PASSWORD '!@#$' INHERIT;
 GRANT wwts_usr TO wwts_mgr;
 GRANT wwts_ro  TO wwts_usr;
 
-GRANT CONNECT ON DATABASE tnpgispprd TO wwts_ro; -- others inherit
+GRANT CONNECT ON DATABASE db0 TO wwts_ro; -- others inherit
 
 -- Create new schema
-\connect tnpgispprd
+\connect db0
 
 CREATE SCHEMA wwts AUTHORIZATION wwts_mgr;
 
 SET search_path = wwts;
 
 -- These are not inheritable
-ALTER ROLE wwts_mgr IN DATABASE tnpgispprd SET search_path = wwts;
-ALTER ROLE wwts_usr IN DATABASE tnpgispprd SET search_path = wwts;
-ALTER ROLE wwts_ro  IN DATABASE tnpgispprd SET search_path = wwts;
+ALTER ROLE wwts_mgr IN DATABASE db0 SET search_path = wwts;
+ALTER ROLE wwts_usr IN DATABASE db0 SET search_path = wwts;
+ALTER ROLE wwts_ro  IN DATABASE db0 SET search_path = wwts;
 
 GRANT CREATE ON SCHEMA wwts TO wwts_mgr;
 GRANT USAGE  ON SCHEMA wwts TO wwts_ro ; -- wwts_usr inherits
@@ -106,6 +106,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT SELECT ON TABLES TO wwts_ro;
 -- -> Read/write
 ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT INSERT, UPDATE, DELETE, TRUNCATE ON TABLES TO wwts_usr;
 
--- -> Read/write for sequences
+-- -> Read/write for sequencestnp
 ALTER DEFAULT PRIVILEGES FOR ROLE wwts_mgr GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO wwts_usr;
 ```

@@ -26,8 +26,10 @@ lxc network create net0 --type=bridge ipv4.nat=true ipv4.address=10.90.10.1/24 i
 ufw allow in on net0
 ufw allow out on net0
 
-echo net.ipv6.conf.net0.disable_ipv6=1 | tee -a /etc/sysctl.conf
-sysctl -w net.ipv6.conf.net0.disable_ipv6=1
+echo net.ipv6.conf.all.disable_ipv6=1 | tee -a /etc/sysctl.conf
+echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
+sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sysctl -w net.ipv6.conf.default.disable_ipv6=1
 
 mkdir /opt/cont/pool0
 lxc storage create pool0 dir source=/opt/cont/pool0
@@ -40,8 +42,10 @@ lxc config device set pg0 eth0 ipv4.address 10.90.10.10
 ```bash
 lxc exec pg0 -- /bin/bash
 
-echo net.ipv6.conf.eth0.disable_ipv6=1 | tee -a /etc/sysctl.conf
-sysctl -w net.ipv6.conf.eth0.disable_ipv6=1
+echo net.ipv6.conf.all.disable_ipv6=1 | tee -a /etc/sysctl.conf
+echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
+sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sysctl -w net.ipv6.conf.default.disable_ipv6=1
 
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -

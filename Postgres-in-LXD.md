@@ -22,7 +22,7 @@ cluster: null
 ```
 
 ```bash
-lxc network create net0 --type=bridge
+lxc network create net0 --type=bridge ipv4.address=10.91.0.1/24 ipv4.dhcp=true ipv4.dhcp.gateway=10.91.0.1 ipv4.dhcp.ranges=10.91.0.100-10.91.0.199 ipv6.address=none
 
 mkdir /opt/cont/pool0
 lxc storage create pool0 dir source=/opt/cont/pool0

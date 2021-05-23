@@ -32,7 +32,7 @@ echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
 sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1
 
-mkdir /opt/cont/pool0
+mkdir -p /opt/cont/pool0
 lxc storage create pool0 dir source=/opt/cont/pool0
 
 lxc launch ubuntu:20.04 pg0 -s pool0
@@ -51,8 +51,8 @@ sysctl -w net.ipv6.conf.default.disable_ipv6=1
 
 sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | apt-key add -
-apt-get update
-apt-get -y install postgresql
+apt update
+apt install -y postgresql
 ```
 
 ```bash

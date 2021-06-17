@@ -2,6 +2,7 @@
 
 `/etc/pulse/default.pa`:
 ```bash
+load-module module-udev-detect tsched=0
 load-module module-native-protocol-unix auth-group=v socket=/tmp/pulse-socket
 ```
 
@@ -21,6 +22,9 @@ default-sample-rate = 44100
 alternate-sample-rate = 48000
 avoid-resampling = true
 resample-method = speex-float-10
+
+default-fragments = 5
+default-fragment-size-msec = 5
 END
 ```
 

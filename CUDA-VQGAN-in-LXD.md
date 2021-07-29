@@ -14,3 +14,12 @@ lxc network attach net0 dl0 eth0
 lxc config device set dl0 eth0 ipv4.address 10.90.10.11
 lxc restart dl0
 ```
+
+```bash
+lxc exec dl0 -- /bin/bash
+
+echo net.ipv6.conf.all.disable_ipv6=1 | tee -a /etc/sysctl.conf
+echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
+sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sysctl -w net.ipv6.conf.default.disable_ipv6=1
+```

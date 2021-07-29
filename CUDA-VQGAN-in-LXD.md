@@ -23,3 +23,8 @@ echo net.ipv6.conf.default.disable_ipv6=1 | tee -a /etc/sysctl.conf
 sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1
 ```
+
+```bash
+lxc config device add dl0 gpu gpu
+lxc exec dl0 -- nvidia-smi
+```

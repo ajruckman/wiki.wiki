@@ -60,6 +60,9 @@ conda activate vqgan
 pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
 pip install ftfy regex tqdm omegaconf pytorch-lightning IPython kornia imageio imageio-ffmpeg einops torch_optimizer
 
+# Only necessary for sflckr, coco, etc.
+pip install transformers==4.9.1
+
 git clone https://github.com/openai/CLIP
 git clone https://github.com/CompVis/taming-transformers.git
 ```

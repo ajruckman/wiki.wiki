@@ -31,4 +31,10 @@ sysctl -w net.ipv6.conf.default.disable_ipv6=1
 ```bash
 lxc config device add dl0 gpu gpu
 lxc exec dl0 -- nvidia-smi
+
+lxc stop dl0
+lxc snapshot dl0 base
+
+#lxc delete dl0/base
+#lxc restore dl0 base
 ```

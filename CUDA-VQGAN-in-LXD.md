@@ -50,23 +50,29 @@ chmod +x Anaconda3-2021.05-Linux-x86_64.sh
 # Install to: /opt/anaconda3
 # Exit bash and re-enter
 
-mkdir /opt/vqgan
-cd /opt/vqgan
+cd /opt
+git clone https://github.com/nerdyrodent/VQGAN-CLIP vqgan
+cd vqgan
+
+conda create --name vqgan python=3.9
+conda activate vqgan
+
+pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 torchaudio==0.9.0 -f https://download.pytorch.org/whl/torch_stable.html
+pip install ftfy regex tqdm omegaconf pytorch-lightning IPython kornia imageio imageio-ffmpeg einops torch_optimizer
 
 git clone https://github.com/openai/CLIP
 git clone https://github.com/CompVis/taming-transformers.git
-
-pip install ftfy regex tqdm omegaconf pytorch-lightning
-pip install kornia
-pip install imageio-ffmpeg
-pip install einops
-mkdir steps
 ```
 
 ```bash
+mkdir /opt/datasets
+cd /opt/datasets
+
 curl -L -o vqgan_imagenet_f16_16384.yaml -C - 'http://mirror.io.community/blob/vqgan/vqgan_imagenet_f16_16384.yaml' #ImageNet 16384
 curl -L -o vqgan_imagenet_f16_16384.ckpt -C - 'http://mirror.io.community/blob/vqgan/vqgan_imagenet_f16_16384.ckpt' #ImageNet 16384
 
 curl -L -o sflckr.yaml -C - 'https://heibox.uni-heidelberg.de/d/73487ab6e5314cb5adba/files/?p=%2Fconfigs%2F2020-11-09T13-31-51-project.yaml&dl=1' #S-FLCKR
 curl -L -o sflckr.ckpt -C - 'https://heibox.uni-heidelberg.de/d/73487ab6e5314cb5adba/files/?p=%2Fcheckpoints%2Flast.ckpt&dl=1' #S-FLCKR
+
+ln -s /opt/datasets/* /opt/vqgan
 ```

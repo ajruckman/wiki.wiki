@@ -79,3 +79,8 @@ curl -L -o sflckr.ckpt -C - 'https://heibox.uni-heidelberg.de/d/73487ab6e5314cb5
 
 ln -s /opt/datasets/* /opt/vqgan
 ```
+
+```bash
+python3 generate.py -conf /opt/datasets/vqgan_imagenet_f16_16384.yaml -ckpt /opt/datasets/vqgan_imagenet_f16_16384.ckpt -s 128 128 -i 150 -p 'moon'
+python3 generate.py -conf /opt/datasets/sflckr.yaml -ckpt /opt/datasets/sflckr.ckpt -s 128 128 -i 150 -p 'moon'
+```

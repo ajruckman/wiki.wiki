@@ -88,12 +88,9 @@ python3 generate.py -conf /opt/datasets/sflckr.yaml -ckpt /opt/datasets/sflckr.c
 ```bash
 lxc exec dl0 -- bash
 chmod 0600 /etc/ssh/ssh_host_*_key
-
-/etc/sshd_config:
-    PermitRootLogin yes
-    PasswordAuthentication yes
-
 systemctl start sshd
+
+# Copy id_rsa.pub to /root/.ssh/authorized_keys
 ```
 
 ```bash

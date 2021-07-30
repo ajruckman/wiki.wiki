@@ -84,3 +84,14 @@ ln -s /opt/datasets/* /opt/vqgan
 python3 generate.py -conf /opt/datasets/vqgan_imagenet_f16_16384.yaml -ckpt /opt/datasets/vqgan_imagenet_f16_16384.ckpt -s 128 128 -i 150 -p 'moon'
 python3 generate.py -conf /opt/datasets/sflckr.yaml -ckpt /opt/datasets/sflckr.ckpt -s 128 128 -i 150 -p 'moon'
 ```
+
+```bash
+lxc exec dl0 -- bash
+chmod 0600 /etc/ssh/ssh_host_*_key
+systemctl start sshd
+```
+
+```bash
+lxc config device add dl0 port5022tcp proxy listen=tcp:0.0.0.0:5022 connect=tcp:127.0.0.1:22
+ufw allow 5022/tcp
+```

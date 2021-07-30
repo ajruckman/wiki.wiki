@@ -87,6 +87,10 @@ conda activate vqgan
 python "\$@"
 END
 chmod +x _env.sh
+
+# Stuff for web API
+pip install dotmap
+pip install flask
 ```
 
 ```bash

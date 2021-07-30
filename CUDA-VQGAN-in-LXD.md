@@ -78,6 +78,15 @@ curl -L -o sflckr.yaml -C - 'https://heibox.uni-heidelberg.de/d/73487ab6e5314cb5
 curl -L -o sflckr.ckpt -C - 'https://heibox.uni-heidelberg.de/d/73487ab6e5314cb5adba/files/?p=%2Fcheckpoints%2Flast.ckpt&dl=1' #S-FLCKR
 
 ln -s /opt/datasets/* /opt/vqgan
+
+# Wrapper to use Conda interpreter remotely in PyCharm
+tee _env.sh <<END
+#!/usr/bin/env bash
+source /opt/anaconda3/etc/profile.d/conda.sh
+conda activate vqgan
+python "$@"
+END
+chmod +x _env.sh
 ```
 
 ```bash

@@ -104,5 +104,7 @@ systemctl start sshd
 
 ```bash
 lxc config device add dl0 port5022tcp proxy listen=tcp:0.0.0.0:5022 connect=tcp:127.0.0.1:22
+lxc config device add dl0 port5080tcp proxy listen=tcp:0.0.0.0:5080 connect=tcp:127.0.0.1:80
 ufw allow 5022/tcp
+ufw allow 5080/tcp
 ```

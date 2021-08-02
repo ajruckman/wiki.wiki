@@ -117,5 +117,18 @@ ufw allow 5080/tcp
 -----
 
 ```bash
-apt install nginx
+apt install nginx acl
+
+groupadd -g 500 easybot
+useradd  -u 500 -m easybot
+usermod  -a -G easybot easybot
+
+mkdir /opt/vqgan
+chown v:v /opt/vqgan
+chmod g+s /opt/vqgan
+
+setfacl -R -b /opt/vqgan
+setfacl -R -d -m user:easyfun:rwx,group:easyfun:rwx /opt/vqgan
+setfacl -R    -m user:easyfun:rwx,group:easyfun:rwx /opt/vqgan
+
 ```

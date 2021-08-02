@@ -136,4 +136,8 @@ setfacl -R    -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 
 su - easybot
 /opt/anaconda3/bin/conda init
+exit
+su - easybot
+
+# -> Install VQGAN
 ```

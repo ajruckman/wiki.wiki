@@ -129,10 +129,16 @@ usermod  -a -G easybot azureuser
 mkdir /opt/vqgan
 chown easybot:easybot /opt/vqgan
 chmod g+s /opt/vqgan
-
 setfacl -R -b /opt/vqgan
 setfacl -R -d -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 setfacl -R    -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
+
+mkdir /opt/datasets
+chown easybot:easybot /opt/datasets
+chmod g+s /opt/datasets
+setfacl -R -b /opt/datasets
+setfacl -R -d -m user:easybot:rwx,group:easybot:rwx /opt/datasets
+setfacl -R    -m user:easybot:rwx,group:easybot:rwx /opt/datasets
 
 su - easybot
 /opt/anaconda3/bin/conda init

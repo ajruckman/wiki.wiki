@@ -113,3 +113,9 @@ lxc config device add dl0 port5080tcp proxy listen=tcp:0.0.0.0:5080 connect=tcp:
 ufw allow 5022/tcp
 ufw allow 5080/tcp
 ```
+
+-----
+
+```bash
+apt install nginx
+```

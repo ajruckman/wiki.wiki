@@ -134,6 +134,6 @@ setfacl -R -b /opt/vqgan
 setfacl -R -d -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 setfacl -R    -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 
-#su - easybot
-#/opt/anaconda3/bin/conda init
+su - easybot
+/opt/anaconda3/bin/conda init
 ```

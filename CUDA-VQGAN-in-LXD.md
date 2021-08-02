@@ -124,6 +124,7 @@ apt install nginx acl
 groupadd -g 500 easybot
 useradd  -g 500 -m easybot
 usermod  -a -G easybot easybot
+usermod  -a -G easybot azureuser
 
 mkdir /opt/vqgan
 chown easybot:easybot /opt/vqgan
@@ -133,4 +134,6 @@ setfacl -R -b /opt/vqgan
 setfacl -R -d -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 setfacl -R    -m user:easybot:rwx,group:easybot:rwx /opt/vqgan
 
+#su - easybot
+#/opt/anaconda3/bin/conda init
 ```

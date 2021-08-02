@@ -50,9 +50,9 @@ chmod +x Anaconda3-2021.05-Linux-x86_64.sh
 # Install to: /opt/anaconda3
 # Exit bash and re-enter
 
-cd /opt
-git clone https://github.com/nerdyrodent/VQGAN-CLIP vqgan
+mkdir /opt/vqgan
 cd vqgan
+git clone https://github.com/nerdyrodent/VQGAN-CLIP .
 
 conda create --name vqgan python=3.9
 conda activate vqgan

@@ -146,4 +146,34 @@ exit
 su - easybot
 
 # -> Install VQGAN
+
+tee /opt/vqgan/serve.sh << END
+#!/bin/bash
+. "/opt/anaconda3/etc/profile.d/conda.sh"
+conda activate vqgan
+python -u serve.py
+END
+chmod +x /opt/vqgan/serve.sh
+```
+
+```bash
+tee /etc/systemd/system/vqgan-serve.service << END
+[Unit]
+Description=Launch VQGAN API server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vqgan/
+ExecStart=/opt/vqgan/serve.sh
+User=easybot
+Group=easybot
+
+[Install]
+WantedBy=default.target
+END
+
+systemctl enable vqgan-serve
+systemctl start vqgan-serve && journalctl -fu vqgan-serve
+
 ```

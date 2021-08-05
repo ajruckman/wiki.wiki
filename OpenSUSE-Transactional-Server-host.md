@@ -108,7 +108,7 @@ _"On Linux hosts, transparent huge pages are huge pages that are automatically p
 
 ### Ensure that our hugepages are always reserved
 ```bash
-echo "vm.nr_hugepages=15360" >> /etc/sysctl.conf
+echo "vm.nr_hugepages=31744" >> /etc/sysctl.conf
 ```
 
 ***

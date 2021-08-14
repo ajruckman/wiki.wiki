@@ -157,6 +157,14 @@ chmod +x /opt/vqgan/serve.sh
 ```
 
 ```bash
+systemctl mask systemd-networkd-wait-online.service
+systemctl mask cloud-init.service
+systemctl mask cloud-init-local.service
+systemctl disable apt-daily.service
+systemctl disable apt-daily-upgrade.service
+```
+
+```bash
 tee /etc/systemd/system/vqgan-serve.service << END
 [Unit]
 Description=Launch VQGAN API server

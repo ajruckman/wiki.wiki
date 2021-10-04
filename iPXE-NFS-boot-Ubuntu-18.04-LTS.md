@@ -24,7 +24,7 @@ apt install vim
 
 vim /etc/hostname
 ---
-hh-diskless-template	# This will be set later with random_name
+hh-diskless-template # This will be set later with random_name
 ---
 
 vim /etc/apt/sources.list
@@ -49,7 +49,7 @@ apt install overlayroot
 
 vim /etc/overlayroot.conf
 ---
-overlayroot="tmpfs"		### OMIT for first boot? Else, update-initramfs -u after installing overlayroot?
+overlayroot="tmpfs" # OMIT for first boot? Else, update-initramfs -u after installing overlayroot?
 ---
 
 useradd -m aj

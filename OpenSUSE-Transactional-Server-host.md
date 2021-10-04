@@ -91,6 +91,8 @@ echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/
 
 ### Set kernel command line flags
 
+Note that although our hypervisor only requires ~0.5 GBs of memory to operate, we can only reserve 2 GBs fewer than the total available memory because of the PCIe memory hole: https://en.wikipedia.org/wiki/PCI_hole 
+
 `/etc/default/grub`:  
 \> `GRUB_TIMEOUT=1`  
 \> Add the following to `GRUB_CMDLINE_LINUX_DEFAULT`:  
@@ -99,7 +101,7 @@ echo "add_drivers+=\" vfio vfio_iommu_type1 vfio_pci vfio_virqfd \"" | tee /etc/
 * `amd_iommu=on iommu=pt` - enable IOMMU; apparently you need both of these
 * `systemd.unified_cgroup_hierarchy=1` - force-enable cgroups v2; this allows using `systemd`'s `AllowedCPUs` directive for core isolation
 * `transparent_hugepage=never` - disables some functions to make managing hugepages easier; we want to manage them ourselves
-* `hugepagesz=2M hugepages=31744` - allocate 15360 2MB hugepages, totaling 30 GBs
+* `hugepagesz=2M hugepages=30720` - allocate 15360 2MB hugepages, totaling 30 GBs
 * ~~`vfio-pci.ids=10de:1c03,10de:10f1` - give devices with these device IDs to the VFIO driver; usually only necessary for GPUs, as other devices can be taken over at runtime~~
 
 _Options in `GRUB_CMDLINE_LINUX_DEFAULT` are not applied in recovery mode, meaning you can recover your system without VFIO stealing your GPUs._
@@ -108,7 +110,7 @@ _"On Linux hosts, transparent huge pages are huge pages that are automatically p
 
 ### Ensure that our hugepages are always reserved
 ```bash
-echo "vm.nr_hugepages=31744" >> /etc/sysctl.conf
+echo "vm.nr_hugepages=30720" >> /etc/sysctl.conf
 ```
 
 ***

@@ -1,4 +1,4 @@
-This guide boots a minimal Ubuntu installation. This installation does nothing on boot.
+This guide boots a minimal Ubuntu installation. This installation does nothing on boot, so this is pretty useless by itself, except as an ephemeral workstation.
 
 Purpose-built application servers are created by deriving this base installation to run additional services on startup. It is best practice to keep the derived images as minimalistic as possible.
 

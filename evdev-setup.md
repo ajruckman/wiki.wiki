@@ -4,6 +4,7 @@ Get the IDs of the inputs you wish to use with evdev. For example:
 /dev/input/by-id/usb-Logitech_G502_HERO_Gaming_Mouse_028E38693731-event-mouse
 ```
 
+Permit input passthrough with SELinux:
 ```bash
 tee -a /etc/libvirt/qemu.conf << EOF
 cgroup_device_acl = [

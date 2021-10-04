@@ -1,3 +1,9 @@
+This guide boots a minimal Ubuntu installation. This installation does nothing on boot.
+
+Purpose-built application servers are created by deriving this base installation to run additional services on startup. It is best practice to keep the derived images as minimalistic as possible.
+
+Additional programs and services should be stored as IAC that images dynamically run at boot. This allows the base image to stay very static. The startup code can be modified and updated without altering the base image.
+
 ### Create flat Ubuntu install
 
 ```bash

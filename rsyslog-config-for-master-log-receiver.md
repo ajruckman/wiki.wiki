@@ -1,4 +1,4 @@
-## Server
+### Log server (collector)
 
 `/etc/rsyslog.d/50-default.conf`:  
 Add before "Log by facility.": 

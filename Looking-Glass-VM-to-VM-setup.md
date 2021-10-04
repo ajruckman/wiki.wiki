@@ -8,7 +8,7 @@ sudo dkms install .
 sudo modprobe kvmfr
 ```
 
-Automate permissions for `/dev/kvmfr0`:
+Automate permissions for `/dev/kvmfr0`; required for SELinux:
 ```bash
 printf 'SUBSYSTEM=="kvmfr", OWNER="ajr", GROUP="ajr", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvmfr.rules
 ```

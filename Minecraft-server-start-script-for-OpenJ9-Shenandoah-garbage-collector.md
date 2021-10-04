@@ -1,3 +1,6 @@
+Requires `vmtouch` to lock world in virtual memory:
+`sudo apt install vmtouch`
+
 ```bash
 #!/bin/bash
 if [ -z "$STY" ]; then exec screen -c /opt/multiscreen.conf -dm -S mc1 /bin/bash "$0"; fi

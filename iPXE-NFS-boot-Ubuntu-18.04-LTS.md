@@ -142,9 +142,10 @@ Set `Next Server` to 10.0.5.1 and `Boot File Name` to `undionly.kpxe` in MikroTi
 
 Enable NFS support in iPXE by cloning repository and compiling, and changing `#undef` to `#define` for `DOWNLOAD_PROTO_NFS` in `/ipxe/src/config/general.h`; see http://ipxe.org/gsoc/nfs
 
-### Build file `/opt/randomname` 
+### Build file `/opt/randomname` to randomize hostname at boot
 
 OLD: From source code here: https://github.com/moby/moby/tree/master/pkg/namesgenerator
+
 NEW: `go get github.com/docker/docker/pkg/namesgenerator`
 
 Update the `fmt` string at the bottom to `"hh-diskless-%s-%s" `

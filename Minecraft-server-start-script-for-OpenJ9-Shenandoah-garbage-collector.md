@@ -2,8 +2,6 @@
 #!/bin/bash
 if [ -z "$STY" ]; then exec screen -c /opt/multiscreen.conf -dm -S mc1 /bin/bash "$0"; fi
 
-# https://steinborn.me/posts/tuning-minecraft-openj9/
-
 HEAP_SIZE=4096
 
 JAR_NAME=paper-1.17.1-160.jar

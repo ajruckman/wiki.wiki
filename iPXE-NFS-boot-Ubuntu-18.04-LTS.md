@@ -1,40 +1,46 @@
 ```bash
 debootstrap --arch amd64 bionic /opt/ubuntu/bionic
+```
 
-vim /opt/ubuntu/bionic/etc/fstab
----
+`/opt/ubuntu/bionic/etc/fstab`:
+```
 10.0.5.1:/opt/ubuntu/bionic / nfs4 defaults 0 0
 /proc    /proc    proc    defaults   0 0
 /sysfs   /sys     sysfs   defaults   0 0
 
 tmpfs   /tmp        tmpfs       defaults,size=1g                                    0    0
 tmpfs   /var/log    tmpfs       defaults,nosuid,nodev,noatime,mode=0755,size=5%     0    0
----
+```
 
+```bash
 chroot /opt/ubuntu/bionic
 mount /proc
+```
 
-vim /etc/systemd/resolved.conf
----
+`/etc/systemd/resolved.conf`:
+```
 [Resolve]
 DNS=1.1.1.1 1.0.0.1
----
+```
 
+```bash
 apt install vim
+```
 
-vim /etc/hostname
----
+`/etc/hostname`:
+```
 hh-diskless-template # This will be set later with random_name
----
+```
 
-vim /etc/apt/sources.list
----
+`/etc/apt/sources.list`:
+```
 deb http://in.archive.ubuntu.com/ubuntu/ bionic main restricted universe multiverse
 deb http://in.archive.ubuntu.com/ubuntu/ bionic-updates main restricted universe multiverse
 deb http://in.archive.ubuntu.com/ubuntu/ bionic-backports main restricted universe multiverse
 deb http://security.ubuntu.com/ubuntu bionic-security main restricted universe multiverse
----
+```
 
+```bash
 apt update
 apt upgrade
 
@@ -46,12 +52,14 @@ ls -l /vmlinuz
 chmod +r /boot/*
 
 apt install overlayroot
+```
 
-vim /etc/overlayroot.conf
----
+`/etc/overlayroot.conf`:
+```
 overlayroot="tmpfs" # OMIT for first boot? Else, update-initramfs -u after installing overlayroot?
----
+```
 
+```bash
 useradd -m aj
 usermod -aG sudo aj
 passwd aj
@@ -60,8 +68,6 @@ chsh -s /bin/bash aj
 umount /proc
 exit
 ```
-
-
 
 ```bash
 #!ipxe
@@ -80,19 +86,12 @@ imgargs vmlinuz-4.15.0-29-generic initrd=initrd.img-4.15.0-29-generic root=/dev/
 boot || reboot
 ```
 
-
-
 Generate `/var/www/html/ipxe/menu.ipxe` with `iPXEGen.go` while in `/var/www/html/ipxe/iso`.
 
-
-
 `/etc/exports`:
-
 ```lisp
 /opt/ubuntu 10.0.0.0/16(ro,sync,no_wdelay,insecure_locks,no_root_squash,no_subtree_check,insecure)
 ```
-
-
 
 In addition to the other `dnsmasq.d` config files defined in `guides/dnsmasq.txt`:
 
@@ -128,32 +127,20 @@ cp bin-x86_64-efi/ipxe.efi /var/lib/tftpboot/
 
 Set `Next Server` to 10.0.5.1 and `Boot File Name` to `undionly.kpxe` in MikroTik if proxying DHCP.
 
-
-
-
-
-Enable NFS support in iPXE by cloning repository and compiling, and changing `#undef` to `#define` for `DOWNLOAD_PROTO_NFS` in `/ipxe/src/config/general.h`
-
-http://ipxe.org/gsoc/nfs
-
-
+Enable NFS support in iPXE by cloning repository and compiling, and changing `#undef` to `#define` for `DOWNLOAD_PROTO_NFS` in `/ipxe/src/config/general.h`; see http://ipxe.org/gsoc/nfs
 
 -----
 
 Build file `/opt/randomname` 
 
 OLD: From source code here: https://github.com/moby/moby/tree/master/pkg/namesgenerator
-
 NEW: `go get github.com/docker/docker/pkg/namesgenerator`
 
 Update the `fmt` string at the bottom to `"hh-diskless-%s-%s" `
 
 Add `rand.Seed(time.Now().UnixNano())`
 
-
-
 `/etc/systemd/system/randomname.service`:
-
 ```ini
 [Unit]
 Description=Generate a random hostname
@@ -169,10 +156,7 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 ```
 
-
-
 `/opt/netinit.sh`:
-
 ```bash
 #!/bin/bash
 
@@ -197,10 +181,7 @@ for i in $( find /sys/class/net -type l ); do
 done
 ```
 
-
-
 `/etc/systemd/system/netinit.service`:
-
 ```ini
 [Unit]
 Description=Set all DOWN interfaces to UP and run dhclient on any connected interface without an IP

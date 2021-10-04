@@ -1,6 +1,6 @@
 ## Server
 
-`/etc/rsyslog.d/50-default.conf`:
+`/etc/rsyslog.d/50-default.conf`:  
 Add before "Log by facility.": 
 
 ```
@@ -8,7 +8,7 @@ $template RemoteHost,"/var/syslog/hosts/%HOSTNAME%/%$YEAR%-%$MONTH%/syslog-%$YEA
 *.* ?RemoteHost
 ```
 
-`/etc/rsyslog.conf`:
+`/etc/rsyslog.conf`:  
 Uncomment the following:
 ```
 # provides UDP syslog reception
@@ -28,7 +28,7 @@ chgrp -R syslog /var/syslog
 
 ### Log clients (producers)
 
-`/etc/rsyslog.d/50-default.conf`:
+`/etc/rsyslog.d/50-default.conf`:  
 Add before "Log by facility.":
 ```
 *.* @{This server's IP}:514

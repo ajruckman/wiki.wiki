@@ -31,5 +31,5 @@ chgrp -R syslog /var/syslog
 `/etc/rsyslog.d/50-default.conf`:  
 Add before "Log by facility.":
 ```
-*.* @{This server's IP}:514
+*.* @{Log server's IP}:514
 ```

@@ -94,13 +94,15 @@ boot || reboot
 
 Generate `/var/www/html/ipxe/menu.ipxe` with `iPXEGen.go` while in `/var/www/html/ipxe/iso`.
 
-Create NFS share:  
+### Create NFS share
+
 `/etc/exports`:
 ```lisp
 /opt/ubuntu 10.0.0.0/16(ro,sync,no_wdelay,insecure_locks,no_root_squash,no_subtree_check,insecure)
 ```
 
-Setup dnsmasq to serve iPXE. MAC addresses set to use `diskless` will all be redirected to iPXE on NGINX at boot.  
+### Setup dnsmasq to serve iPXE. MAC addresses set to use `diskless` will all be redirected to iPXE on NGINX at boot.  
+
 In addition to the other `dnsmasq.d` config files defined in `guides/dnsmasq.txt`:
 ```ini
 enable-tftp
@@ -123,6 +125,8 @@ dhcp-boot=tag:ipxe,tag:diskless,http://10.0.0.2/ipxe/diskless.ipxe
 dhcp-boot=tag:ipxe,tag:!diskless,http://10.0.0.2/ipxe/menu.ipxe
 ```
 
+### Finish up
+
 ```bash
 make clean
 make bin/undionly.kpxe EMBED=./nfsboot.ipxe
@@ -132,14 +136,11 @@ cp bin/undionly.kpxe /var/lib/tftpboot
 cp bin-x86_64-efi/ipxe.efi /var/lib/tftpboot/
 ```
 
-
 Set `Next Server` to 10.0.5.1 and `Boot File Name` to `undionly.kpxe` in MikroTik if proxying DHCP.
 
 Enable NFS support in iPXE by cloning repository and compiling, and changing `#undef` to `#define` for `DOWNLOAD_PROTO_NFS` in `/ipxe/src/config/general.h`; see http://ipxe.org/gsoc/nfs
 
------
-
-Build file `/opt/randomname` 
+### Build file `/opt/randomname` 
 
 OLD: From source code here: https://github.com/moby/moby/tree/master/pkg/namesgenerator
 NEW: `go get github.com/docker/docker/pkg/namesgenerator`

@@ -12,10 +12,13 @@ tmpfs   /tmp        tmpfs       defaults,size=1g                                
 tmpfs   /var/log    tmpfs       defaults,nosuid,nodev,noatime,mode=0755,size=5%     0    0
 ```
 
+Activate the flat Ubuntu installation:
 ```bash
 chroot /opt/ubuntu/bionic
 mount /proc
 ```
+
+### Begin commands inside chroot
 
 `/etc/systemd/resolved.conf`:
 ```
@@ -69,6 +72,9 @@ umount /proc
 exit
 ```
 
+### End commands inside chroot; Ctrl+A+D to exit
+
+iPXE boot script:
 ```bash
 #!ipxe
 
@@ -88,13 +94,14 @@ boot || reboot
 
 Generate `/var/www/html/ipxe/menu.ipxe` with `iPXEGen.go` while in `/var/www/html/ipxe/iso`.
 
+Create NFS share:  
 `/etc/exports`:
 ```lisp
 /opt/ubuntu 10.0.0.0/16(ro,sync,no_wdelay,insecure_locks,no_root_squash,no_subtree_check,insecure)
 ```
 
+Setup dnsmasq to serve iPXE. MAC addresses set to use `diskless` will all be redirected to iPXE on NGINX at boot.  
 In addition to the other `dnsmasq.d` config files defined in `guides/dnsmasq.txt`:
-
 ```ini
 enable-tftp
 tftp-root=/var/lib/tftpboot

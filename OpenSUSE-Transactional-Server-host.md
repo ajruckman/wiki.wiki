@@ -1,11 +1,5 @@
 # Host setup
 
-## Enable passwordless `sudo`
-
-`visudo`:  
-\> Uncomment `%wheel ...`
-
-
 ## Add yourself to the `wheel` group
 ```bash
 usermod -a -G wheel ajr

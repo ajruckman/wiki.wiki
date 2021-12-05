@@ -3,8 +3,9 @@ useradd vol0usr
 smbpasswd -a vol0usr
 
 zfs set acltype=posixacl hddtest/vol0
-zfs set xattr=sa hddtest/vol0
+zfs set xattr=sa         hddtest/vol0
 
+setfacl -Rm  u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
 setfacl -Rdm u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
 ```
 

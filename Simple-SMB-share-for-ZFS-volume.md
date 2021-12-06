@@ -18,6 +18,7 @@ setfacl -Rdm u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
 
 [vol0]
    path = /hddtest/vol0
+   create mask = 0775
    valid users = vol0usr
    read only = no
    hosts allow = 10.90.1.1/24

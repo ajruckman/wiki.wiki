@@ -22,7 +22,7 @@ zfs create a0/r/work
 zfs create a0/v/bin
 zfs create a0/v/game
 
-zfs set sync=disabled a0/v
+sudo zfs set sync=disabled a0/v
 ```
 
 Bay A: `wwn-0x5000c500dc989883`  

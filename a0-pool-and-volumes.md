@@ -26,6 +26,6 @@ zfs create a0/v/game
 zfs set sync=disable a0/v
 ```
 
-Bay A: wwn-0x5000c500dc989883
-Bay B: wwn-0x5000c500dca32ea4
-Bay C: wwn-0x5000c500dca53f54
+Bay A: `wwn-0x5000c500dc989883`  
+Bay B: `wwn-0x5000c500dca32ea4`  
+Bay C: `wwn-0x5000c500dca53f54`  

@@ -13,11 +13,11 @@ zfs create a0/r
 zfs create a0/v
 
 zfs create a0/r/code
-zfs create a0/r/photo
-zfs create a0/r/media
-zfs create a0/r/work
 zfs create a0/r/edu
+zfs create a0/r/media
+zfs create a0/r/photo
 zfs create a0/r/vault
+zfs create a0/r/work
 
 zfs create a0/v/bin
 zfs create a0/v/game

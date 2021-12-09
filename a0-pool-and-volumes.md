@@ -23,6 +23,7 @@ zfs create a0/v/bin
 zfs create a0/v/game
 
 sudo zfs set sync=disabled a0/v
+sudo zfs list -H -o name | sudo grep / | sudo xargs -n1 zfs mount
 ```
 
 Bay A: `wwn-0x5000c500dc989883`  

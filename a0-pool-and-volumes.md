@@ -25,9 +25,16 @@ zfs create a0/v/bin
 zfs create a0/v/data
 zfs create a0/v/datac
 zfs create a0/v/game
+```
 
-sudo zfs set sync=disabled a0/v
-sudo zfs list -H -o name | sudo grep / | sudo xargs -n1 zfs mount
+As root:
+```bash
+zfs set sync=disabled a0/v
+
+zfs set compression=lz4 a0/r/datac
+zfs set compression=lz4 a0/v/datac
+
+zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```
 
 Bay A: `wwn-0x5000c500dc989883`  

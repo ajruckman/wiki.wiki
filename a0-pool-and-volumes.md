@@ -4,7 +4,7 @@ zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \
     /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
     /dev/disk/by-id/wwn-0x5000c500dca53f54
 
-zfs allow ajr mount,create,compression a0
+zfs allow ajr create,mount a0
 ```
 
 As `ajr`:

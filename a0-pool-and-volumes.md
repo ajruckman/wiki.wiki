@@ -1,8 +1,29 @@
-```
-zpool create -O atime=off -O relatime=off -O ashift=12 a0 mirror \
+```bash
+zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \
     /dev/disk/by-id/wwn-0x5000c500dc989883 \
     /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
     /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+zfs allow ajr mount,create,compression a0
+```
+
+As `ajr`:
+```bash
+zfs create a0/r
+zfs create a0/v
+
+zfs create a0/r/code
+zfs create a0/r/photo
+zfs create a0/r/media
+zfs create a0/r/work
+zfs create a0/r/edu
+zfs create a0/r/vault
+
+zfs create a0/v
+zfs create a0/v/bin
+zfs create a0/v/game
+
+zfs set sync=disable a0/v
 ```
 
 Bay A: wwn-0x5000c500dc989883

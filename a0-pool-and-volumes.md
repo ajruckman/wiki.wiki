@@ -19,11 +19,10 @@ zfs create a0/r/work
 zfs create a0/r/edu
 zfs create a0/r/vault
 
-zfs create a0/v
 zfs create a0/v/bin
 zfs create a0/v/game
 
-zfs set sync=disable a0/v
+zfs set sync=disabled a0/v
 ```
 
 Bay A: `wwn-0x5000c500dc989883`  

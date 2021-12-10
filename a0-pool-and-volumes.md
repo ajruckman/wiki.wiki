@@ -74,7 +74,8 @@ zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```
 
 ```bash
-sudo iostat --human -x 1
+iostat --human -x 1
+arc_summary -s arc
 ```
 
 Bay A: `wwn-0x5000c500dc989883`  

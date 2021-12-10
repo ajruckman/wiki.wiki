@@ -35,10 +35,6 @@ wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
 wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
 wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
 
-parted /dev/disk/by-id/wwn-0x5000c500dc989883 mklabel gpt --script
-parted /dev/disk/by-id/wwn-0x5000c500dca32ea4 mklabel gpt --script
-parted /dev/disk/by-id/wwn-0x5000c500dca53f54 mklabel gpt --script
-
 mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
 ```
 

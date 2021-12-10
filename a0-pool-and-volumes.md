@@ -37,6 +37,10 @@ zfs set compression=lz4 a0/v/datac
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```
 
+```bash
+sudo iostat --human -x 1
+```
+
 Bay A: `wwn-0x5000c500dc989883`  
 Bay B: `wwn-0x5000c500dca32ea4`  
 Bay C: `wwn-0x5000c500dca53f54`  

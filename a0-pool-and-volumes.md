@@ -1,8 +1,7 @@
 ```bash
-
-#wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
-#wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
-#wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
 
 mkfs.btrfs -d raid1 -m raid1 -L a0 \
     /dev/disk/by-id/wwn-0x5000c500dc989883 \
@@ -29,6 +28,18 @@ btrfs subvolume create /a0/v/game
 
 setfacl -Rm  u:ajr:rwx,g:ajr:rwx /a0/*
 setfacl -Rdm u:ajr:rwx,g:ajr:rwx /a0/*
+```
+
+```bash
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+parted /dev/disk/by-id/wwn-0x5000c500dc989883 mklabel gpt --script
+parted /dev/disk/by-id/wwn-0x5000c500dca32ea4 mklabel gpt --script
+parted /dev/disk/by-id/wwn-0x5000c500dca53f54 mklabel gpt --script
+
+mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
 ```
 
 ```bash

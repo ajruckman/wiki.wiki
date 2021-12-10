@@ -8,6 +8,9 @@ mkfs.btrfs -d raid1 -m raid1 -L a0 \
     /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
     /dev/disk/by-id/wwn-0x5000c500dca53f54
 
+blkid /dev/disk/by-id/wwn-0x5000c500dc989883 # Get UUID (not PARTUUID)
+echo "UUID=d9e0b0c6-4361-45dc-b79a-d975610c462f /a0 btrfs defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
+
 mkdir /a0
 mount /dev/disk/by-id/wwn-0x5000c500dc989883 /a0
 

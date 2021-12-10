@@ -36,6 +36,8 @@ wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
 wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
 
 mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+parted -s -a optimal /dev/md0 mklabel gpt -- mkpart primary ext4 1 -1s
 ```
 
 ```bash

@@ -37,7 +37,18 @@ wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
 
 mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
 
-parted -s -a optimal /dev/md0 mklabel gpt -- mkpart primary ext4 1 -1s
+parted /dev/md0 mklabel gpt
+parted /dev/md0 mkpart primary 0% 100%
+parted /dev/md0 name 1 a0p
+
+mkfs.ext4 /dev/md0p1
+
+mdadm --detail --scan | tee -a /etc/mdadm/mdadm.conf
+
+mkdir /a0
+
+blkid /dev/md0p1    # Get PARTUUID
+echo "PARTUUID=1e76c70e-e136-4741-a1e4-24107850440b /a0 ext4 defaults,nobootwait 0 0" | tee -a /etc/fstab
 ```
 
 ```bash

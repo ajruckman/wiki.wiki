@@ -47,8 +47,8 @@ mdadm --detail --scan | tee -a /etc/mdadm/mdadm.conf
 
 mkdir /a0
 
-blkid /dev/md0p1    # Get PARTUUID
-echo "PARTUUID=1e76c70e-e136-4741-a1e4-24107850440b /a0 ext4 defaults,nobootwait 0 0" | tee -a /etc/fstab
+blkid /dev/md0p1 # Get UUID (not PARTUUID)
+echo "UUID=7423c147-f7c2-447d-b0c1-eccfd95b94c2 /a0 ext4 defaults,noatime,norelatime 0 0" | tee -a /etc/fstab
 ```
 
 ```bash

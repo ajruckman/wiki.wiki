@@ -1,4 +1,37 @@
 ```bash
+
+#wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
+#wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
+#wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+mkfs.btrfs -d raid1 -m raid1 -L a0 \
+    /dev/disk/by-id/wwn-0x5000c500dc989883 \
+    /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
+    /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+mkdir /a0
+mount /dev/disk/by-id/wwn-0x5000c500dc989883 /a0
+
+btrfs subvolume create /a0/r
+btrfs subvolume create /a0/v
+btrfs subvolume create /a0/r/code
+btrfs subvolume create /a0/r/data
+btrfs subvolume create /a0/r/datac
+btrfs subvolume create /a0/r/edu
+btrfs subvolume create /a0/r/media
+btrfs subvolume create /a0/r/photo
+btrfs subvolume create /a0/r/vault
+btrfs subvolume create /a0/r/work
+btrfs subvolume create /a0/v/bin
+btrfs subvolume create /a0/v/data
+btrfs subvolume create /a0/v/datac
+btrfs subvolume create /a0/v/game
+
+setfacl -Rm  u:ajr:rwx,g:ajr:rwx /a0/*
+setfacl -Rdm u:ajr:rwx,g:ajr:rwx /a0/*
+```
+
+```bash
 zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \
     /dev/disk/by-id/wwn-0x5000c500dc989883 \
     /dev/disk/by-id/wwn-0x5000c500dca32ea4 \

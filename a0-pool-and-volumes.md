@@ -32,7 +32,10 @@ setfacl -Rdm u:ajr:rwx,g:ajr:rwx /a0/*
 ```
 
 ```bash
-echo "options zfs zfs_arc_max=134217728" | tee /etc/modprobe.d/zfs.conf
+tee /etc/modprobe.d/zfs.conf << END
+options zfs zfs_arc_min=0
+options zfs zfs_arc_max=134217728
+END
 update-initramfs -u -k all
 
 zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \

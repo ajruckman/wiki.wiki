@@ -57,6 +57,7 @@ zfs set sync=disabled a0/v
 zfs set compression=lz4 a0/r/datac
 zfs set compression=lz4 a0/v/datac
 
+
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```
 

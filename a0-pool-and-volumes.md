@@ -2,8 +2,14 @@
 
 - `code`: `8K`
 - `bin`: `16K`
-- `media`: `128K`
-
+- `media`: `1M`
+- `game`: `16K`
+- `data`: `128K`
+- `datc`: `128K`
+- `photo`: `512K`
+- `edu`: `32k`
+- `work`: `32k`
+- `vault`: `32k`
 -----
 
 ```bash

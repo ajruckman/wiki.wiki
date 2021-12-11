@@ -39,6 +39,7 @@ zfs create a0/r/code
 zfs create a0/r/data
 zfs create a0/r/datac
 zfs create a0/r/edu
+zfs create a0/r/game
 zfs create a0/r/media
 zfs create a0/r/photo
 zfs create a0/r/vault
@@ -57,6 +58,20 @@ zfs set sync=disabled a0/v
 zfs set compression=lz4 a0/r/datac
 zfs set compression=lz4 a0/v/datac
 
+zfs set recordsize=8K a0/r/code
+zfs set recordsize=128K a0/r/data
+zfs set recordsize=128K a0/r/datac
+zfs set recordsize=32K a0/r/edu
+zfs set recordsize=16K a0/r/edu
+zfs set recordsize=1M a0/r/media
+zfs set recordsize=512K a0/r/photo
+zfs set recordsize=32K a0/r/vault
+zfs set recordsize=32K a0/r/work
+
+zfs set recordsize=16K a0/v/bin
+zfs set recordsize=128K a0/v/data
+zfs set recordsize=128K a0/v/datac
+zfs set recordsize=16K a0/v/game
 
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```

@@ -1,3 +1,11 @@
+### `recordsize` investigation 
+
+- `code`: `8K`
+- `bin`: `16K`
+- `media`: `128K`
+
+-----
+
 ```bash
 wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
 wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4

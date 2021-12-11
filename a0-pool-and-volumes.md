@@ -10,63 +10,10 @@
 - `edu`: `32k`
 - `work`: `32k`
 - `vault`: `32k`
+
 -----
 
-```bash
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
-
-mkfs.btrfs -d raid1 -m raid1 -L a0 \
-    /dev/disk/by-id/wwn-0x5000c500dc989883 \
-    /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
-    /dev/disk/by-id/wwn-0x5000c500dca53f54
-
-blkid /dev/disk/by-id/wwn-0x5000c500dc989883 # Get UUID (not PARTUUID)
-echo "UUID=d9e0b0c6-4361-45dc-b79a-d975610c462f /a0 btrfs defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
-
-mkdir /a0
-mount /dev/disk/by-id/wwn-0x5000c500dc989883 /a0
-
-btrfs subvolume create /a0/r
-btrfs subvolume create /a0/v
-btrfs subvolume create /a0/r/code
-btrfs subvolume create /a0/r/data
-btrfs subvolume create /a0/r/datac
-btrfs subvolume create /a0/r/edu
-btrfs subvolume create /a0/r/media
-btrfs subvolume create /a0/r/photo
-btrfs subvolume create /a0/r/vault
-btrfs subvolume create /a0/r/work
-btrfs subvolume create /a0/v/bin
-btrfs subvolume create /a0/v/data
-btrfs subvolume create /a0/v/datac
-btrfs subvolume create /a0/v/game
-
-setfacl -Rm  u:ajr:rwx,g:ajr:rwx /a0/*
-setfacl -Rdm u:ajr:rwx,g:ajr:rwx /a0/*
-```
-
-```bash
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
-wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
-
-mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
-
-parted /dev/md0 mklabel gpt
-parted /dev/md0 mkpart primary 0% 100%
-parted /dev/md0 name 1 a0p
-
-mkfs.ext4 /dev/md0p1
-
-mdadm --detail --scan | tee -a /etc/mdadm/mdadm.conf
-
-mkdir /a0
-
-blkid /dev/md0p1 # Get UUID (not PARTUUID)
-echo "UUID=7423c147-f7c2-447d-b0c1-eccfd95b94c2 /a0 ext4 defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
-```
+### ZFS
 
 ```bash
 tee /etc/modprobe.d/zfs.conf << END
@@ -121,3 +68,67 @@ arc_summary -s arc
 Bay A: `wwn-0x5000c500dc989883`  
 Bay B: `wwn-0x5000c500dca32ea4`  
 Bay C: `wwn-0x5000c500dca53f54`  
+
+-----
+
+### btrfs
+
+```bash
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+mkfs.btrfs -d raid1 -m raid1 -L a0 \
+    /dev/disk/by-id/wwn-0x5000c500dc989883 \
+    /dev/disk/by-id/wwn-0x5000c500dca32ea4 \
+    /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+blkid /dev/disk/by-id/wwn-0x5000c500dc989883 # Get UUID (not PARTUUID)
+echo "UUID=d9e0b0c6-4361-45dc-b79a-d975610c462f /a0 btrfs defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
+
+mkdir /a0
+mount /dev/disk/by-id/wwn-0x5000c500dc989883 /a0
+
+btrfs subvolume create /a0/r
+btrfs subvolume create /a0/v
+btrfs subvolume create /a0/r/code
+btrfs subvolume create /a0/r/data
+btrfs subvolume create /a0/r/datac
+btrfs subvolume create /a0/r/edu
+btrfs subvolume create /a0/r/media
+btrfs subvolume create /a0/r/photo
+btrfs subvolume create /a0/r/vault
+btrfs subvolume create /a0/r/work
+btrfs subvolume create /a0/v/bin
+btrfs subvolume create /a0/v/data
+btrfs subvolume create /a0/v/datac
+btrfs subvolume create /a0/v/game
+
+setfacl -Rm  u:ajr:rwx,g:ajr:rwx /a0/*
+setfacl -Rdm u:ajr:rwx,g:ajr:rwx /a0/*
+```
+
+-----
+
+### mdadm ext4
+
+```bash
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dc989883
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca32ea4
+wipefs -a /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+mdadm --create /dev/md0 --level=1 --raid-devices=3 /dev/disk/by-id/wwn-0x5000c500dc989883 /dev/disk/by-id/wwn-0x5000c500dca32ea4 /dev/disk/by-id/wwn-0x5000c500dca53f54
+
+parted /dev/md0 mklabel gpt
+parted /dev/md0 mkpart primary 0% 100%
+parted /dev/md0 name 1 a0p
+
+mkfs.ext4 /dev/md0p1
+
+mdadm --detail --scan | tee -a /etc/mdadm/mdadm.conf
+
+mkdir /a0
+
+blkid /dev/md0p1 # Get UUID (not PARTUUID)
+echo "UUID=7423c147-f7c2-447d-b0c1-eccfd95b94c2 /a0 ext4 defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
+```

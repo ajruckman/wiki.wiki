@@ -50,6 +50,7 @@ zfs create a0/v/bin
 zfs create a0/v/data
 zfs create a0/v/datac
 zfs create a0/v/game
+zfs create a0/v/video
 ```
 
 As root:

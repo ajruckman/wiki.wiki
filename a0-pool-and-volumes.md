@@ -75,6 +75,7 @@ zfs set recordsize=16K  a0/v/bin
 zfs set recordsize=128K a0/v/data
 zfs set recordsize=128K a0/v/datac
 zfs set recordsize=16K  a0/v/game
+zfs set recordsize=1M   a0/v/video
 
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```

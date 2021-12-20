@@ -89,6 +89,14 @@ Bay A: `wwn-0x5000cca2adc14b40`
 Bay B: `wwn-0x5000cca2adc1adac`  
 Bay C: -  
 
+```bash
+mkdir /data
+setfacl -Rm  u:ajr:rwx,g:ajr:rwx /data
+setfacl -Rdm u:ajr:rwx,g:ajr:rwx /data
+
+touch /data/bin
+```
+
 -----
 
 ### btrfs

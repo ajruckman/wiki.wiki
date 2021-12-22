@@ -25,7 +25,10 @@ update-initramfs -u -k all
 
 zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \
     /dev/disk/by-id/wwn-0x5000cca2adc14b40 \
-    /dev/disk/by-id/wwn-0x5000cca2adc1adac
+    /dev/disk/by-id/wwn-0x5000cca2adc1adac \
+    /dev/disk/by-id/wwn-0x5000cca290ce8481
+
+# zpool attach a0 /dev/disk/by-id/wwn-0x5000cca2adc14b40 /dev/disk/by-id/wwn-0x5000cca290ce8481
 
 zfs allow ajr create,mount a0
 ```
@@ -87,7 +90,7 @@ arc_summary -s arc
 
 Bay A: `wwn-0x5000cca2adc14b40`  
 Bay B: `wwn-0x5000cca2adc1adac`  
-Bay C: -  
+Bay C: `wwn-0x5000cca290ce8481`
 
 ```bash
 mkdir /data

@@ -1,12 +1,12 @@
 ```bash
-useradd vol0usr
-smbpasswd -a vol0usr
+useradd a0usr
+smbpasswd -a a0usr
 
-zfs set acltype=posixacl hddtest/vol0
-zfs set xattr=sa         hddtest/vol0
+zfs set acltype=posixacl a0/r
+zfs set xattr=sa         a0/r
 
-setfacl -Rm  u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
-setfacl -Rdm u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
+setfacl -Rm  u:ajr:rwx,g:ajr:rwx,u:a0usr:rwx,g:a0usr:rwx /a0/r
+setfacl -Rdm u:ajr:rwx,g:ajr:rwx,u:a0usr:rwx,g:a0usr:rwx /a0/r
 ```
 
 `/etc/smb.conf`:
@@ -16,10 +16,10 @@ setfacl -Rdm u:ajr:rwx,g:ajr:rwx,u:vol0usr:rwx,g:vol0usr:rwx /hddtest/vol0
    map to guest = never
    usershare allow guests = no
 
-[vol0]
-   path = /hddtest/vol0
+[a0r]
+   path = /a0/r/
    inherit permissions = yes
-   valid users = vol0usr
+   valid users = a0usr
    read only = no
    hosts allow = 10.90.1.1/24
 ```

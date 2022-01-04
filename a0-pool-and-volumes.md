@@ -178,6 +178,18 @@ target/wasm64-.*
 target/x86_64-.*
 
 
+\.Trash-\d+
+target\\debug
+target\\release
+target\\aarch64-.*
+target\\arm-.*
+target\\armv7-.*
+target\\i686-.*
+target\\wasm32-.*
+target\\wasm64-.*
+target\\x86_64-.*
+
+
 .*\\\.Trash-\d+
 .*\\target\\debug
 .*\\target\\release

@@ -163,3 +163,16 @@ mkdir /a0
 blkid /dev/md0p1 # Get UUID (not PARTUUID)
 echo "UUID=7423c147-f7c2-447d-b0c1-eccfd95b94c2 /a0 ext4 defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
 ```
+
+-----
+
+\.Trash-\d+
+target/debug
+target/release
+target/aarch64-.*
+target/arm-.*
+target/armv7-.*
+target/i686-.*
+target/wasm32-.*
+target/wasm64-.*
+target/x86_64-.*

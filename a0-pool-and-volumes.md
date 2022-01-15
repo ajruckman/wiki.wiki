@@ -166,6 +166,10 @@ echo "UUID=7423c147-f7c2-447d-b0c1-eccfd95b94c2 /a0 ext4 defaults,nofail,noatime
 
 -----
 
+`rsync -hcvrtP -e "ssh -T -c aes128-gcm@openssh.com -o Compression=no -x" hhnas1:/file1/photos/.../ .`
+
+-----
+
 \.Trash-\d+
 target/debug
 target/release

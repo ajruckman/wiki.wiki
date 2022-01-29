@@ -1,0 +1,14 @@
+```
+/worldborder center 0 0
+/worldborder set 3072
+
+/chunky center 0 0
+/chunky shape square
+/chunky radius 1536
+/chunky start
+```
+
+```
+/minecraft:tp ajthemacboy 2.5 61 -45.5 -90 0
+/setspawn newbies
+```

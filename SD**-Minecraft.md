@@ -11,4 +11,7 @@
 ```
 /minecraft:tp ajthemacboy 2.5 61 -45.5 -90 0
 /setspawn newbies
+
+/minecraft:tp ajthemacboy -49.5 63 -36.5 90 0
+/setspawn
 ```

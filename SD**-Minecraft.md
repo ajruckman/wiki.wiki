@@ -15,3 +15,7 @@
 /minecraft:tp ajthemacboy -49.5 63 -36.5 90 0
 /setspawn
 ```
+
+```
+/summon item ~ ~ ~ {Item:{id:"apple",Count:1},PickupDelay:32767,Age:-32768,Tags:["item_spawn_market"]}
+```

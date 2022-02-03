@@ -28,21 +28,23 @@ sudo rm ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 
 mkdir /opt/mc1/worlds
 
-tee /opt/mc1/start.sh << EOF
+tee /opt/mc1/start.sh << 'EOF'
 #!/bin/bash
 
 ID=mc1
-WORLDS=/opt/mc1/worlds
+
+WORLDS=/opt/$ID/worlds
 RUNTIME=/opt/jdk-17.0.1+12-jre/bin/java
 HEAP_SIZE=8G
 FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC"
-
 CMD="${RUNTIME} -Xms${HEAP_SIZE} -Xmx${HEAP_SIZE} ${FLAGS} -Dcom.mojang.eula.agree=true -jar server.jar --world-container ${WORLDS}"
 
 echo "Server command line: ${CMD}"
 
 vmtouch -dl /opt/$ID/worlds
 
+sudo /opt/$ID/ov-umount.sh
+sudo /opt/$ID/ov-umount.sh
 sudo /opt/$ID/ov-mount.sh
 
 while true

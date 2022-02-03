@@ -1,23 +1,23 @@
 ```bash
-sudo mkdir /opt/mc0
-sudo chown sdpnusr:sdpnusr /opt/mc0
+sudo mkdir /opt/mc1
+sudo chown sdpnusr:sdpnusr /opt/mc1
 
-mkdir /opt/mc0/lower
-mkdir /opt/mc0/work
-mkdir /opt/mc0/upper
-mkdir /opt/mc0/mnt
+mkdir /opt/mc1/lower
+mkdir /opt/mc1/work
+mkdir /opt/mc1/upper
+mkdir /opt/mc1/mnt
 
-tee /opt/mc0/mount.sh << EOF
+tee /opt/mc1/mount.sh << EOF
 #!/bin/bash
-mount -t overlay overlay -o lowerdir=/opt/mc0/lower,upperdir=/opt/mc0/upper,workdir=/opt/mc0/work /opt/mc0/mnt
+mount -t overlay overlay -o lowerdir=/opt/mc1/lower,upperdir=/opt/mc1/upper,workdir=/opt/mc1/work /opt/mc1/mnt
 EOF
 
-tee /opt/mc0/umount.sh << EOF
+tee /opt/mc1/umount.sh << EOF
 #!/bin/bash
-umount /opt/mc0/mnt
+umount /opt/mc1/mnt
 EOF
 
-chmod +x /opt/mc0/*.sh
+
 
 cd /opt
 sudo wget https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.2%2B8_openj9-0.30.0/ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
@@ -25,6 +25,58 @@ sudo tar zxvf ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 sudo rm ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 
 
+
+mkdir /opt/mc1/worlds
+
+tee /opt/mc1/start.sh << EOF
+#!/bin/bash
+
+ID=mc1
+WORLDS=/opt/mc1/worlds
+RUNTIME=/opt/jdk-17.0.1+12-jre/bin/java
+HEAP_SIZE=8G
+FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC"
+
+CMD="${RUNTIME} -Xms${HEAP_SIZE} -Xmx${HEAP_SIZE} ${FLAGS} -Dcom.mojang.eula.agree=true -jar server.jar --world-container ${WORLDS}"
+
+echo "Server command line: ${CMD}"
+
+vmtouch -dl /opt/$ID/worlds
+
+while true
+do
+    cd /opt/$ID/mnt
+    ${CMD}
+
+    echo "If you want to completely stop the server process now, press Ctrl+C before the time is up!"
+    echo "Rebooting in:"
+    for i in 5 4 3 2 1
+    do
+        echo "$i..."
+        sleep 1
+    done
+    echo "Rebooting now!"
+done
+EOF
+
+sudo tee /etc/systemd/system/mc1.service << EOF
+[Unit]
+Description=Minecraft Server 1
+
+[Service]
+WorkingDirectory=/opt/mc1/
+User=sdpnusr
+Type=forking
+
+ExecStart=/usr/bin/tmux new-session -s mc1 -d '/opt/mc1/start.sh'
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl enable mc1
+
+chmod +x /opt/mc1/*.sh
 ```
 
 

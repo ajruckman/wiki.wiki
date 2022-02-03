@@ -1,3 +1,34 @@
+```bash
+sudo mkdir /opt/mc0
+sudo chown sdpnusr:sdpnusr /opt/mc0
+
+mkdir /opt/mc0/lower
+mkdir /opt/mc0/work
+mkdir /opt/mc0/upper
+mkdir /opt/mc0/mnt
+
+tee /opt/mc0/mount.sh << EOF
+#!/bin/bash
+mount -t overlay overlay -o lowerdir=/opt/mc0/lower,upperdir=/opt/mc0/upper,workdir=/opt/mc0/work /opt/mc0/mnt
+EOF
+
+tee /opt/mc0/umount.sh << EOF
+#!/bin/bash
+umount /opt/mc0/mnt
+EOF
+
+chmod +x /opt/mc0/*.sh
+
+cd /opt
+wget https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.2%2B8_openj9-0.30.0/ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
+
+tar zxvf ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
+
+
+```
+
+
+
 ```
 /worldborder center 0 0
 /worldborder set 3072

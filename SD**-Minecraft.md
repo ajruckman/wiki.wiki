@@ -1,6 +1,8 @@
 ```bash
 sudo apt install vmtouch
+```
 
+```bash
 sudo mkdir /opt/mc1
 sudo chown sdpnusr:sdpnusr /opt/mc1
 
@@ -18,16 +20,16 @@ tee /opt/mc1/ov-umount.sh << EOF
 #!/bin/bash
 umount /opt/mc1/mnt
 EOF
+```
 
-
-
+```bash
 cd /opt
 sudo wget https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.2%2B8_openj9-0.30.0/ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 sudo tar zxvf ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 sudo rm ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
+```
 
-
-
+```bash
 mkdir /opt/mc1/worlds
 
 tee /opt/mc1/start.sh << 'EOF'
@@ -65,6 +67,10 @@ do
 done
 EOF
 
+chmod +x /opt/mc1/*.sh
+```
+
+```bash
 sudo tee /etc/systemd/system/mc1.service << EOF
 [Unit]
 Description=Minecraft Server 1
@@ -81,9 +87,8 @@ WantedBy=multi-user.target
 EOF
 
 sudo systemctl enable mc1
-
-chmod +x /opt/mc1/*.sh
 ```
+
 
 
 

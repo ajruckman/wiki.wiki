@@ -1,4 +1,6 @@
 ```bash
+sudo apt install vmtouch
+
 sudo mkdir /opt/mc1
 sudo chown sdpnusr:sdpnusr /opt/mc1
 
@@ -34,7 +36,7 @@ tee /opt/mc1/start.sh << 'EOF'
 ID=mc1
 
 WORLDS=/opt/$ID/worlds
-RUNTIME=/opt/jdk-17.0.1+12-jre/bin/java
+RUNTIME=/opt/jdk-17.0.2+8-jre/bin/java
 HEAP_SIZE=8G
 FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC"
 CMD="${RUNTIME} -Xms${HEAP_SIZE} -Xmx${HEAP_SIZE} ${FLAGS} -Dcom.mojang.eula.agree=true -jar server.jar --world-container ${WORLDS}"

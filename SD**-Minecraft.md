@@ -66,8 +66,6 @@ do
     echo "Rebooting now!"
 done
 EOF
-
-chmod +x /opt/mc1/*.sh
 ```
 
 ```bash
@@ -87,6 +85,15 @@ WantedBy=multi-user.target
 EOF
 
 sudo systemctl enable mc1
+```
+
+```bash
+tee /opt/mc1/attach.sh << EOF
+#!/bin/bash
+tmux attach-session -t mc1
+EOF
+
+chmod +x /opt/mc1/*.sh
 ```
 
 

@@ -7,12 +7,12 @@ mkdir /opt/mc1/work
 mkdir /opt/mc1/upper
 mkdir /opt/mc1/mnt
 
-tee /opt/mc1/mount.sh << EOF
+tee /opt/mc1/ov-mount.sh << EOF
 #!/bin/bash
 mount -t overlay overlay -o lowerdir=/opt/mc1/lower,upperdir=/opt/mc1/upper,workdir=/opt/mc1/work /opt/mc1/mnt
 EOF
 
-tee /opt/mc1/umount.sh << EOF
+tee /opt/mc1/ov-umount.sh << EOF
 #!/bin/bash
 umount /opt/mc1/mnt
 EOF
@@ -42,6 +42,8 @@ CMD="${RUNTIME} -Xms${HEAP_SIZE} -Xmx${HEAP_SIZE} ${FLAGS} -Dcom.mojang.eula.agr
 echo "Server command line: ${CMD}"
 
 vmtouch -dl /opt/$ID/worlds
+
+sudo /opt/$ID/ov-mount.sh
 
 while true
 do

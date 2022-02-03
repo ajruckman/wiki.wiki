@@ -18,7 +18,7 @@ EOF
 
 tee /opt/mc1/ov-umount.sh << EOF
 #!/bin/bash
-umount /opt/mc1/mnt
+umount /opt/mc1/mnt || [ $? -eq 1 ]
 EOF
 ```
 
@@ -47,12 +47,12 @@ echo "Server command line: ${CMD}"
 
 vmtouch -dl /opt/$ID/worlds
 
-sudo /opt/$ID/ov-umount.sh
-sudo /opt/$ID/ov-umount.sh
-sudo /opt/$ID/ov-mount.sh
-
 while true
 do
+    sudo /opt/$ID/ov-umount.sh
+    sudo /opt/$ID/ov-umount.sh
+    sudo /opt/$ID/ov-mount.sh
+
     cd /opt/$ID/mnt
     ${CMD}
 
@@ -65,6 +65,8 @@ do
     done
     echo "Rebooting now!"
 done
+
+sudo /opt/$ID/ov-umount.sh
 EOF
 ```
 

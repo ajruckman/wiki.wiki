@@ -122,8 +122,15 @@ sudo ufw enable
 
 
 ```
+/minecraft:tp ajthemacboy -74 69 -47 270 0
+/desti create spawn_from_steveville
+
+/minecraft:tp ajthemacboy -298 70 6 90 0
+/desti create steveville_from_spawn
+
 /portal wand
-/portal create name:spawn_to_steveville triggerblock:water
+/portal create name:spawn_to_steveville triggerblock:water desti:steveville_from_spawn
+/portal create name:steveville_to_spawn triggerblock:nether_portal desti:spawn_from_steveville
 
 /region create steveville_portal_area
 ```

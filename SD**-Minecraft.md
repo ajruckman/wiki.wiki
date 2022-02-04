@@ -121,6 +121,12 @@ sudo ufw enable
 
 
 
+```
+/portal wand
+/portal create name:spawn_to_steveville triggerblock:water
+
+/region create steveville_portal_area
+```
 
 ```
 /worldborder center 0 0

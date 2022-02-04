@@ -137,7 +137,7 @@ sudo ufw enable
 
 ```
 /worldborder center 0 0
-/worldborder set 2048
+/worldborder set 3072
 
 /chunky center 0 0
 /chunky shape square

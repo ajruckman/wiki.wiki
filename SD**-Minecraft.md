@@ -109,6 +109,13 @@ EOF
 chmod +x /data1/mc1/*.sh
 ```
 
+```bash
+sudo ufw allow OpenSSH
+sudo ufw allow 25565/tcp
+sudo ufw allow 19132/udp
+sudo ufw enable
+```
+
 
 
 

@@ -179,3 +179,11 @@ sudo ufw enable
 /summon item -41.5 70.5 25.5 {Item:{id:"chorus_fruit",Count:64},PickupDelay:32767,Age:-32768,Tags:["item_spawn_market"]}
 ```
 
+```
+/summon squid -57 63 24 {Invulnerable:1b,PersistenceRequired:1b}
+/summon glow_squid -57 63 24 {Invulnerable:1b,PersistenceRequired:1b}
+/summon tropical_fish -52 63 27 {Invulnerable:1b,PersistenceRequired:1b}
+/summon pufferfish -50 63 26 {Invulnerable:1b,PersistenceRequired:1b}
+
+```
+

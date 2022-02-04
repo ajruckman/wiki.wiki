@@ -1,4 +1,13 @@
 ```bash
+sudo parted /dev/sdx mklabel gpt
+sudo parted -a opt /dev/sdx mkpart primary ext4 0% 100%
+sudo mkfs.ext4 -L data1 /dev/sdx1
+
+echo "LABEL=data1	/data1	ext4	defaults,noatime	0	2" | sudo tee -a /etc/fstab
+sudo mount /data1
+```
+
+```bash
 sudo apt update
 sudo apt install vmtouch
 ```

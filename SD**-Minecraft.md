@@ -14,57 +14,57 @@ sudo apt install vmtouch
 ```
 
 ```bash
-sudo mkdir /opt/mc1
-sudo chown sdpnusr:sdpnusr /opt/mc1
+sudo mkdir /data1/mc1
+sudo chown sdpnusr:sdpnusr /data1/mc1
 
-mkdir /opt/mc1/lower
-mkdir /opt/mc1/work
-mkdir /opt/mc1/upper
-mkdir /opt/mc1/mnt
+mkdir /data1/mc1/lower
+mkdir /data1/mc1/work
+mkdir /data1/mc1/upper
+mkdir /data1/mc1/mnt
 
-tee /opt/mc1/ov-mount.sh << EOF
+tee /data1/mc1/ov-mount.sh << EOF
 #!/bin/bash
-mount -t overlay overlay -o lowerdir=/opt/mc1/lower,upperdir=/opt/mc1/upper,workdir=/opt/mc1/work /opt/mc1/mnt
+mount -t overlay overlay -o lowerdir=/data1/mc1/lower,upperdir=/data1/mc1/upper,workdir=/data1/mc1/work /data1/mc1/mnt
 EOF
 
-tee /opt/mc1/ov-umount.sh << EOF
+tee /data1/mc1/ov-umount.sh << EOF
 #!/bin/bash
-umount /opt/mc1/mnt || [ $? -eq 1 ]
+umount /data1/mc1/mnt || [ $? -eq 1 ]
 EOF
 ```
 
 ```bash
-cd /opt
+cd /data1
 sudo wget https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.2%2B8_openj9-0.30.0/ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 sudo tar zxvf ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 sudo rm ibm-semeru-open-jre_x64_linux_17.0.2_8_openj9-0.30.0.tar.gz
 ```
 
 ```bash
-mkdir /opt/mc1/worlds
+mkdir /data1/mc1/worlds
 
-tee /opt/mc1/start.sh << 'EOF'
+tee /data1/mc1/start.sh << 'EOF'
 #!/bin/bash
 
 ID=mc1
 
-WORLDS=/opt/$ID/worlds
-RUNTIME=/opt/jdk-17.0.2+8-jre/bin/java
+WORLDS=/data1/$ID/worlds
+RUNTIME=/data1/jdk-17.0.2+8-jre/bin/java
 HEAP_SIZE=8G
 FLAGS="-XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC"
 CMD="${RUNTIME} -Xms${HEAP_SIZE} -Xmx${HEAP_SIZE} ${FLAGS} -Dcom.mojang.eula.agree=true -jar server.jar --world-container ${WORLDS}"
 
 echo "Server command line: ${CMD}"
 
-vmtouch -dl /opt/$ID/worlds
+vmtouch -dl /data1/$ID/worlds
 
 while true
 do
-    sudo /opt/$ID/ov-umount.sh
-    sudo /opt/$ID/ov-umount.sh
-    sudo /opt/$ID/ov-mount.sh
+    sudo /data1/$ID/ov-umount.sh
+    sudo /data1/$ID/ov-umount.sh
+    sudo /data1/$ID/ov-mount.sh
 
-    cd /opt/$ID/mnt
+    cd /data1/$ID/mnt
     ${CMD}
 
     echo "If you want to completely stop the server process now, press Ctrl+C before the time is up!"
@@ -77,7 +77,7 @@ do
     echo "Rebooting now!"
 done
 
-sudo /opt/$ID/ov-umount.sh
+sudo /data1/$ID/ov-umount.sh
 EOF
 ```
 
@@ -87,11 +87,11 @@ sudo tee /etc/systemd/system/mc1.service << EOF
 Description=Minecraft Server 1
 
 [Service]
-WorkingDirectory=/opt/mc1/
+WorkingDirectory=/data1/mc1/
 User=sdpnusr
 Type=forking
 
-ExecStart=/usr/bin/tmux new-session -s mc1 -d '/opt/mc1/start.sh'
+ExecStart=/usr/bin/tmux new-session -s mc1 -d '/data1/mc1/start.sh'
 
 [Install]
 WantedBy=multi-user.target
@@ -101,12 +101,12 @@ sudo systemctl enable mc1
 ```
 
 ```bash
-tee /opt/mc1/attach.sh << EOF
+tee /data1/mc1/attach.sh << EOF
 #!/bin/bash
 tmux attach-session -t mc1
 EOF
 
-chmod +x /opt/mc1/*.sh
+chmod +x /data1/mc1/*.sh
 ```
 
 

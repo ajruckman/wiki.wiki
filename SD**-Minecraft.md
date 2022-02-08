@@ -10,7 +10,7 @@ sudo mount /data1
 
 ```bash
 sudo apt update
-sudo apt install vmtouch
+sudo apt install vmtouch vnstat
 ```
 
 ```bash

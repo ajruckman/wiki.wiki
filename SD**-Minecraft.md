@@ -109,7 +109,7 @@ tee /data1/mc1/attach.sh << EOF
 tmux attach-session -t mc1
 EOF
 
-tee /data1/mc1/backup.sh << EOF
+tee /data1/mc1/backup.sh << 'EOF'
 #!/bin/bash
 tar -zcvf "/tmp/mc1-backup-$(date '+%Y-%m-%d')-$(date +%s).tar.gz" /data1/mc1/worlds/
 EOF

@@ -29,6 +29,11 @@ rm packages-microsoft-prod.deb
 
 apt update
 apt install -y dotnet-sdk-6.0
+
+echo "dotnet publish /opt/pcmbots/src/ -o /opt/pcmbots/bin/" | tee /opt/pcmbots/build.sh
+chmod +x /opt/pcmbots/build.sh
+
+touch /opt/pcmbots/.env
 ```
 
 ```

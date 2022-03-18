@@ -143,10 +143,12 @@ sudo ufw enable
 ```
 /worldborder center 0 0
 /worldborder set 3072
+/worldborder set 4608
 
 /chunky center 0 0
 /chunky shape square
 /chunky radius 1536
+/chunky radius 2304
 /chunky start
 ```
 

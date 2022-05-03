@@ -22,3 +22,8 @@ mkdir /vdata0
 chown v:v /vdata0
 mount /vdata0
 ```
+
+```
+virsh net-destroy default
+virsh net-undefine default
+```

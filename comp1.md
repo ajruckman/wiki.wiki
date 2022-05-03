@@ -1,3 +1,4 @@
+```
 e2fsck -f /dev/ubuntu-vg/ubuntu-lv
 lvreduce --resize2fs --size 64GB /dev/ubuntu-vg/ubuntu-lv
 lvcreate -L 256GB -n vdata0 ubuntu-vg
@@ -14,4 +15,4 @@ usermod -a -G input v
 usermod -a -G v tcadmin
 
 systemctl enable --now libvirtd
-
+```

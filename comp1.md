@@ -17,10 +17,18 @@ usermod -a -G v tcadmin
 systemctl enable --now libvirtd
 
 blkid /dev/ubuntu-vg/vdata0
-echo "UUID=cbed133b-d9f0-4fbb-9928-92ea050dfac4 /vdata0 ext4 defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
+echo "UUID=cbed133b-d9f0-4fbb-9928-92ea050dfac4 /vdata0 ext4 defaults,nofail,noatime,norelatime,acl 0 0" | tee -a /etc/fstab
 mkdir /vdata0
 chown v:v /vdata0
 mount /vdata0
+
+
+chown v:v /vdata0
+chmod g+s /vdata0
+
+setfacl -R -b /vdata0
+setfacl -R -d -m user:v:rwx,group:v:rwx /vdata0
+setfacl -R    -m user:v:rwx,group:v:rwx /vdata0
 ```
 
 ```

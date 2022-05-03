@@ -32,6 +32,9 @@ setfacl -R    -m user:v:rwx,group:v:rwx /vdata0
 ```
 
 ```
+virsh pool-destroy default
+virsh pool-undefine default
+
 virsh net-destroy default
 virsh net-undefine default
 ```

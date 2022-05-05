@@ -1,3 +1,4 @@
+```
 tee /etc/netplan/50-cloud-init.yaml << EOF
 network:
     ethernets:
@@ -105,3 +106,4 @@ menuentry 'Ubuntu 20.04' {
         initrd /initrd
 }
 EOF
+```

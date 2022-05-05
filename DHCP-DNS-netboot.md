@@ -6,7 +6,7 @@ network:
             dhcp4: false
             addresses: [10.0.0.5/24]
             gateway4: 10.0.0.1
-            optional: true
+            optional: false
     version: 2
 EOF
 netplan apply
@@ -39,7 +39,7 @@ EOF
 #echo DNSStubListener=no >> /etc/systemd/resolved.conf
 #systemctl restart systemd-resolved
 systemctl restart dnsmasq
-eoan/main/installer-amd64/current/images/netboot/ubuntu-installer/amd64/
+
 
 
 

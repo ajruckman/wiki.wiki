@@ -16,7 +16,8 @@ apt install dnsmasq
 mkdir /srv/tftp
 
 tee /etc/dnsmasq.d/main.conf << EOF
-interface=lo,eth0
+port=0
+interface=eth0
 bind-interfaces
 
 server=1.1.1.1
@@ -35,9 +36,9 @@ EOF
 
 
 
-echo DNSStubListener=no >> /etc/systemd/resolved.conf
-systemctl restart systemd-resolved
-systemctl start dnsmasq
+#echo DNSStubListener=no >> /etc/systemd/resolved.conf
+#systemctl restart systemd-resolved
+systemctl restart dnsmasq
 eoan/main/installer-amd64/current/images/netboot/ubuntu-installer/amd64/
 
 

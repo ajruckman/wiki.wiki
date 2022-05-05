@@ -40,11 +40,6 @@ systemctl restart systemd-resolved
 systemctl start dnsmasq
 eoan/main/installer-amd64/current/images/netboot/ubuntu-installer/amd64/
 
-# From live boot ISO:
-/boot/grub/fonts/unicode.pf2
-/EFI/boot/bootx64.efi
-/EFI/boot/grubx64.efi
--> /srv/tftp/
 
 
 cd /tmp/

@@ -15,14 +15,15 @@ apt install dnsmasq
 mkdir /srv/tftp
 
 tee /etc/dnsmasq.d/main.conf << EOF
-interface=eth0,lo
+interface=lo,eth0
 bind-interfaces
 
 server=1.1.1.1
 server=1.0.0.1
 
 dhcp-range=eth0,10.0.0.100,10.0.0.199,12h
-dhcp-boot=bootx64.efi
+dhcp-option=option:router,10.0.0.1
+dhcp-option=option:dns-server,1.1.1.1,1.0.0.1
 
 dhcp-boot=bootx64.efi
 tftp-root=/srv/tftp

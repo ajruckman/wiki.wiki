@@ -1,4 +1,45 @@
 ```
+apt install isc-dhcp-server tftpd-hpa
+
+
+tee /etc/dhcp/dhcpd.conf << EOF
+default-lease-time 600;
+max-lease-time 7200;
+
+subnet 10.0.0.0 netmask 255.255.255.0 {
+ range 10.0.0.100 10.0.0.199;
+    option routers 10.0.0.1;
+    option domain-name-servers 1.1.1.1, 1.0.0.1;
+    #option domain-name "mydomain.example";
+}
+
+
+#allow booting;
+#allow bootp;
+option arch code 93 = unsigned integer 16;
+filename "bootx64.efi";
+next-server 10.0.0.5;
+#host ubuntu {
+#    hardware ethernet dc:a6:32:65:82:c0;
+#    filename "bootx64.efi";
+#    next-server 10.0.0.5;
+#    fixed-address 10.0.0.5;
+#}
+EOF
+
+tee /etc/default/isc-dhcp-server << EOF
+INTERFACESv4="eth0"
+INTERFACESv6=""
+EOF
+
+systemctl restart isc-dhcp-server
+
+
+chown -R tftp:tftp /srv/tftp
+```
+
+
+```
 tee /etc/netplan/50-cloud-init.yaml << EOF
 network:
     ethernets:

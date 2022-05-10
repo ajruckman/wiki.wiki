@@ -38,3 +38,28 @@ virsh pool-undefine default
 virsh net-destroy default
 virsh net-undefine default
 ```
+
+`/etc/pam.d/common-auth`:
+```
+...
+# here's the fallback if no module succeeds
+
+auth    [default=die]   pam_faillock.so authfail        audit   deny=2 unlock_time=900
+auth    sufficient      pam_faillock.so authsucc        audit   deny=2 unlock_time=900
+
+auth    requisite
+...
+```
+
+`/etc/pam.d/common-account`:
+```
+...
+# end of pam-auth-update config
+
+account required        pam_faillock.so
+```
+
+```bash
+faillock --user ubuntu
+faillock --user ubuntu --reset
+```

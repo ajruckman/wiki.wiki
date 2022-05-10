@@ -63,3 +63,11 @@ account required        pam_faillock.so
 faillock --user ubuntu
 faillock --user ubuntu --reset
 ```
+
+```bash
+tee -a /etc/ssh/sshd_config << EOF
+AllowUsers ubuntu
+EOF
+
+systemctl restart sshd
+```

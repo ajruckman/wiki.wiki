@@ -33,6 +33,13 @@ zpool create -O atime=off -O relatime=off -o ashift=12 a0 mirror \
 zfs allow ajr create,mount a0
 ```
 
+```
+zpool create -O atime=off -O relatime=off a1 \
+    /dev/disk/by-partuuid/5bc3addd-452b-4324-ac26-6a8ac3b7dad5
+
+zfs allow ajr create,mount a1
+```
+
 As `ajr`:
 ```bash
 zfs create a0/r
@@ -79,6 +86,17 @@ zfs set recordsize=128K a0/v/data
 zfs set recordsize=128K a0/v/datac
 zfs set recordsize=16K  a0/v/game
 zfs set recordsize=1M   a0/v/video
+
+zfs list -H -o name | grep / | xargs -n1 zfs mount
+```
+
+```
+zfs create a1/v
+zfs create a1/v/bin
+```
+
+```
+zfs set recordsize=16K  a1/v/bin
 
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```

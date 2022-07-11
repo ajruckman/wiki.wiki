@@ -60,23 +60,13 @@ echo group = \"v\" >> /etc/libvirt/qemu.conf
 
 ### Set IP
 ```bash
-tee /etc/sysconfig/network/ifcfg-enp5s0 << END
-DEVICE=enp5s0
-TYPE=Ethernet
-BOOTPROTO=none
-ONBOOT=yes
-END
-```
-
-```bash
 tee /etc/sysconfig/network/ifcfg-enp5s0.103 << END
-DEVICE=enp5s0.103
+DEVICE=enp5s0
 BOOTPROTO=none
 ONBOOT=yes
-IPADDR=10.0.103.51
+IPADDR=10.0.103.50
 PREFIX=24
 NETWORK=10.0.103.1
-VLAN=yes
 END
 ```
 

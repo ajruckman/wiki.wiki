@@ -58,19 +58,41 @@ echo group = \"v\" >> /etc/libvirt/qemu.conf
 
 ## Networking
 
+### Set IP
+```bash
+tee /etc/sysconfig/network/ifcfg-enp5s0 << END
+DEVICE=enp5s0
+TYPE=Ethernet
+BOOTPROTO=none
+ONBOOT=yes
+END
+```
+
+```bash
+tee /etc/sysconfig/network/ifcfg-enp5s0.103 << END
+DEVICE=enp5s0.103
+BOOTPROTO=none
+ONBOOT=yes
+IPADDR=10.0.103.51
+PREFIX=24
+NETWORK=10.0.103.1
+VLAN=yes
+END
+```
+
 ### Set these NICs to DHCP
-```bash
-tee /etc/sysconfig/network/ifcfg-enp2s0 << END
-BOOTPROTO='dhcp'
-STARTMODE='auto'
-END
-```
-```bash
-tee /etc/sysconfig/network/ifcfg-enp6s0 << END
-BOOTPROTO='dhcp'
-STARTMODE='auto'
-END
-```
+#```bash
+#tee /etc/sysconfig/network/ifcfg-enp2s0 << END
+#BOOTPROTO='dhcp'
+#STARTMODE='auto'
+#END
+#```
+#```bash
+#tee /etc/sysconfig/network/ifcfg-enp6s0 << END
+#BOOTPROTO='dhcp'
+#STARTMODE='auto'
+#END
+#```
 
 ### Speed up boot by not waiting for DHCP
 `vim /etc/sysconfig/network/config`:  

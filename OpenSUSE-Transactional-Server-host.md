@@ -64,7 +64,7 @@ tee /etc/sysconfig/network/ifcfg-enp5s0.103 << END
 DEVICE=enp5s0
 BOOTPROTO=none
 ONBOOT=yes
-IPADDR=10.0.103.50
+IPADDR=10.0.103.157
 PREFIX=24
 NETWORK=10.0.103.1
 END

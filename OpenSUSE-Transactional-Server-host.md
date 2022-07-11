@@ -1,5 +1,10 @@
 # Host setup
 
+### Set hostname
+```bash
+hostnamectl set-hostname ajr-desktop-h
+```
+
 ## Add yourself to the `wheel` group
 ```bash
 usermod -a -G wheel ajr

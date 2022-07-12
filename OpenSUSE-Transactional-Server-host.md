@@ -60,14 +60,41 @@ echo group = \"v\" >> /etc/libvirt/qemu.conf
 
 ### Set IP
 ```bash
-tee /etc/sysconfig/network/ifcfg-enp5s0.103 << END
+tee /etc/sysconfig/network/ifcfg-enp5s0 << END
 DEVICE=enp5s0
+TYPE=Ethernet
 BOOTPROTO=none
 ONBOOT=yes
-IPADDR=10.1.3.157
-PREFIX=24
-NETWORK=10.1.3.1
+LINK_REQUIRED=no
 END
+
+tee /etc/sysconfig/network/ifcfg-enp5s0.103 << END
+DEVICE=enp1s0.103
+VLAN=yes
+ETHERDEVICE=enp5s0
+BOOTPROTO=none
+ONBOOT=yes
+LINK_REQUIRED=no
+STARTMODE=auto
+IPADDR=10.1.3.157
+NETWORK=10.1.3.0
+PREFIX=24
+END
+
+tee /etc/sysconfig/network/ifcfg-enp5s0.200 << END
+DEVICE=enp1s0.200
+VLAN=yes
+ETHERDEVICE=enp5s0
+BOOTPROTO=none
+ONBOOT=yes
+LINK_REQUIRED=no
+STARTMODE=auto
+IPADDR=10.2.0.157
+NETWORK=10.2.0.0
+PREFIX=24
+END
+
+rcnetwork restart
 ```
 
 ### Set these NICs to DHCP

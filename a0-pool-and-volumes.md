@@ -38,6 +38,23 @@ zpool create -O atime=off -O relatime=off a1 \
     /dev/disk/by-partuuid/5bc3addd-452b-4324-ac26-6a8ac3b7dad5
 
 zfs allow ajr create,mount a1
+
+###
+
+DISK1=/dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNZ0T312157F
+DISK2=/dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNZ0T312240A
+
+zpool create -f \
+    -o ashift=12 \
+    -o autotrim=on \
+    -O acltype=posixacl -O xattr=sa -O dnodesize=auto \
+    -O compression=lz4 \
+    -O normalization=formD \
+    -O atime=off -O relatime=off \
+    -O mountpoint=/a2 \
+    a2 mirror ${DISK1}-part5 ${DISK2}-part5
+
+zfs allow ajr create,mount a2
 ```
 
 As `ajr`:
@@ -93,10 +110,14 @@ zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```
 zfs create a1/v
 zfs create a1/v/bin
+
+zfs create a2/v
+zfs create a2/v/bin
 ```
 
 ```
 zfs set recordsize=16K  a1/v/bin
+zfs set recordsize=16K  a2/v/bin
 
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```

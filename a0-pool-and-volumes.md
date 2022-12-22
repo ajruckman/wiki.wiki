@@ -11,7 +11,7 @@
 - `vault`: `32k`
 - `video`: `1M`
 - `work`: `32k`
-
+- `kvm`: `64k` - default qcow2 cluster size
 -----
 
 ### ZFS
@@ -78,6 +78,7 @@ zfs create a0/v/data
 zfs create a0/v/datac
 zfs create a0/v/game
 zfs create a0/v/video
+zfs create a0/v/kvm
 ```
 
 As root:
@@ -103,6 +104,7 @@ zfs set recordsize=128K a0/v/data
 zfs set recordsize=128K a0/v/datac
 zfs set recordsize=16K  a0/v/game
 zfs set recordsize=1M   a0/v/video
+zfs set recordsize=64k  a0/v/kvm
 
 zfs list -H -o name | grep / | xargs -n1 zfs mount
 ```

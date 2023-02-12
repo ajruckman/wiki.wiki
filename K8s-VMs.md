@@ -75,6 +75,12 @@ qemu-system-x86_64 ... # same as above, but remove ISO and add `-boot c`
 
 stty rows 43 cols 132
 
+mkdir -p /etc/NetworkManager/conf.d/
+cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
+[keyfile]
+unmanaged-devices=mac:52:54:00:34:18:59
+EOF
+
 mkdir /etc/systemd/network/
 cat > /etc/systemd/network/50-static.network << EOF
 [Match]

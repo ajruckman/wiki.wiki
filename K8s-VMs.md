@@ -1,4 +1,8 @@
 ```
+parted /dev/sda mklabel gpt
+```
+
+```
 sysctl -w net.ipv4.ip_forward=1
 echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
 ```
@@ -98,4 +102,7 @@ networkctl
 networkctl status
 
 swupd bundle-add network-basic
+
+# Follow steps: https://github.com/clearlinux/clear-linux-documentation/blob/master/source/tutorials/kubernetes.rst#id131
 ```
+

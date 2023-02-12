@@ -69,14 +69,7 @@ stty rows 43 cols 132
 
 # Run
 
-qemu-system-x86_64 \
-  -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
-  -smp sockets=1,cpus=4,cores=2 \
-  -m 1024 \
-  -hda "k8s-ctrl1-root.qcow2" \
-  -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \
-  -device e1000,netdev=vnic-k8s-ctrl1,mac=52:54:00:34:18:59 \
-  -boot c
+qemu-system-x86_64 ... # same as above, but remove ISO and add `-boot c`
 
 # In guest
 

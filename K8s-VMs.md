@@ -53,8 +53,8 @@ wget https://cdn.download.clearlinux.org/image/OVMF.fd
 
 qemu-system-x86_64 \
   -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
-  -smp sockets=1,cpus=4,cores=2 \
-  -m 1024 \
+  -smp sockets=1,cpus=1,cores=2 \
+  -m 2048 \
   -hda "k8s-ctrl1-root.qcow2" \
   -cdrom "clear-37860-live-server.iso" \
   -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \

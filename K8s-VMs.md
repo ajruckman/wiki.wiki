@@ -32,13 +32,17 @@ setfacl -Rdm u:v:rwx,g:v:rwx /data1
 cat > /usr/local/bin/k8s-tap.sh << EOF
 #!/bin/bash
 
-ovs-vsctl del-port vsbr0 vnic-k8s-ctrl1
-ip tuntap del mode tap vnic-k8s-ctrl1
+for v in "vnic-k8s-ctrl1" "vnic-k8s-node1"
+do
+  echo \$v
+  #ovs-vsctl del-port vsbr0 \$v
+  #ip tuntap del mode tap \$v
 
-ip tuntap add dev vnic-k8s-ctrl1 mode tap user v
-ovs-vsctl add-port vsbr0 vnic-k8s-ctrl1 tag=300
-ip link set dev vnic-k8s-ctrl1 up
-ip link set dev vnic-k8s-ctrl1 mtu 1500
+  ip tuntap add dev \$v mode tap user v
+  ovs-vsctl add-port vsbr0 \$v tag=300
+  ip link set dev \$v up
+  ip link set dev \$v mtu 1500
+done
 EOF
 
 chmod +x /usr/local/bin/k8s-tap.sh
@@ -59,6 +63,13 @@ EOF
 
 systemctl enable k8s-tap.service
 /usr/local/bin/k8s-tap.sh
+```
+
+```
+# Helpful commands
+ovs-vsctl list-br
+ovs-vsctl list-ports vsbr0
+ovs-appctl bond/show vsbond0
 ```
 
 

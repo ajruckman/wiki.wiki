@@ -1,56 +1,102 @@
-unxz clear-37860-kvm.img.xz
-
 ```
 sysctl -w net.ipv4.ip_forward=1
+echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
+```
 
-tee -a /etc/sysctl.conf << EOF
-net.ipv4.ip_forward=1
+
+```
+cat > /usr/local/bin/k8s-tap.sh << EOF
+#!/bin/bash
+
+ovs-vsctl del-port vsbr0 vnic-k8s-ctrl1
+ip tuntap del mode tap vnic-k8s-ctrl1
+
+ip tuntap add dev vnic-k8s-ctrl1 mode tap user v
+ovs-vsctl add-port vsbr0 vnic-k8s-ctrl1 tag=300
+ip link set dev vnic-k8s-ctrl1 up
+ip link set dev vnic-k8s-ctrl1 mtu 1500
 EOF
+
+chmod +x /usr/local/bin/k8s-tap.sh
+
+cat > /etc/systemd/system/k8s-tap.service << EOF
+[Unit]
+Description=Create TAP interfaces for K8s VMs
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/bin/k8s-tap.sh
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl enable k8s-tap.service
+/usr/local/bin/k8s-tap.sh
 ```
 
-/etc/netplan/00-installer-config.yaml:
-```
-network:
-  version: 2
-
-  ethernets:
-    enp5s0:
-      dhcp4: false
-      addresses:
-        - 10.1.3.171/24
-      nameservers:
-        search: [ tc.ruckman.dev ]
-        addresses:
-          - 10.0.0.5
-      routes:
-        - to: 10.0.0.1/8
-          via: 10.1.3.1
-        - to: 0.0.0.0/0
-          via: 10.1.3.1
-    enp8s0f0:
-      optional: true
-    enp8s0f1:
-      optional: true
-    enp9s0f0:
-      optional: true
-    enp9s0f1:
-      optional: true
-```
 
 ```
-apt install vlan apt install openvswitch-switch
+su - v
 
-ovs-vsctl add-br vsbr0
-ovs-vsctl add-bond vsbr0 vsbond0 enp8s0f0 enp8s0f1 enp9s0f0 enp9s0f1 vlan_mode=trunk trunks=300,301,302,303 bond_mode=balance-slb
-```
+mkdir vm
+mkdir vm/k8s-ctrl1
+
+cd vm/k8s-ctrl1
+qemu-img create -f qcow2 k8s-ctrl1-root.qcow2 32G
+
+wget https://cdn.download.clearlinux.org/image/OVMF.fd
+
+# Install
 
 qemu-system-x86_64 \
-    -name 'k8s-ctrl0' \
-    -m 2048 \
-    -enable-kvm \
-    -snapshot \
-    -nodefaults \
-    -nographic \
-    -net nic,model=virtio \
-    -net user,hostfwd=tcp:127.0.0.1:10022-:22 \
-    -drive if=virtio,media=disk,index=0,file=clear-37860-kvm.img
+  -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
+  -smp sockets=1,cpus=4,cores=2 \
+  -m 1024 \
+  -hda "k8s-ctrl1-root.qcow2" \
+  -cdrom "clear-37860-live-server.iso" \
+  -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \
+  -device e1000,netdev=vnic-k8s-ctrl1,mac=52:54:00:34:18:59 \
+  -boot d
+
+# In guest
+
+stty rows 43 cols 132
+
+# After reboot, to get back to host: Shift+X A
+
+# Run
+
+qemu-system-x86_64 \
+  -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
+  -smp sockets=1,cpus=4,cores=2 \
+  -m 1024 \
+  -hda "k8s-ctrl1-root.qcow2" \
+  -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \
+  -device e1000,netdev=vnic-k8s-ctrl1,mac=52:54:00:34:18:59 \
+  -boot c
+
+# In guest
+
+stty rows 43 cols 132
+
+mkdir /etc/systemd/network/
+cat > /etc/systemd/network/50-static.network << EOF
+[Match]
+MACAddress=52:54:00:34:18:59
+
+[Network]
+Address=10.3.0.125/24
+Gateway=10.3.0.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
+
+systemctl restart systemd-networkd
+networkctl
+networkctl status
+
+swupd bundle-add network-basic
+```

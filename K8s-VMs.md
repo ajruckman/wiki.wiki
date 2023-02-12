@@ -89,10 +89,10 @@ wget https://cdn.download.clearlinux.org/image/OVMF.fd
 
 qemu-system-x86_64 \
   -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
-  -smp sockets=1,cpus=1,cores=2 \
+  -smp sockets=1,cpus=1,cores=1,threads=2 \
   -m 2048 \
   -hda "k8s-ctrl1-root.qcow2" \
-  -cdrom "clear-37860-live-server.iso" \
+  -cdrom "../clear-37860-live-server.iso" \
   -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \
   -device e1000,netdev=vnic-k8s-ctrl1,mac=52:54:00:34:18:59 \
   -boot d
@@ -138,3 +138,16 @@ swupd bundle-add network-basic
 # Follow steps: https://github.com/clearlinux/clear-linux-documentation/blob/master/source/tutorials/kubernetes.rst#id131
 ```
 
+```
+qemu-img create -f qcow2 k8s-node1-root.qcow2 32G
+
+qemu-system-x86_64 \
+  -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
+  -smp sockets=1,cpus=1,cores=4,threads=8 \
+  -m 32768 \
+  -hda "k8s-node1-root.qcow2" \
+  -cdrom "../clear-37860-live-server.iso" \
+  -netdev tap,id=vnic-k8s-node1,ifname=vnic-k8s-node1,script=no,downscript=no \
+  -device e1000,netdev=vnic-k8s-node1,mac=52:54:00:13:14:66 \
+  -boot d
+```

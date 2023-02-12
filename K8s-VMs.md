@@ -89,7 +89,7 @@ wget https://cdn.download.clearlinux.org/image/OVMF.fd
 
 qemu-system-x86_64 \
   -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
-  -smp sockets=1,cpus=1,cores=1,threads=2 \
+  -smp 2,sockets=1,cores=1,threads=2 \
   -m 2048 \
   -hda "k8s-ctrl1-root.qcow2" \
   -cdrom "../clear-37860-live-server.iso" \
@@ -143,7 +143,7 @@ qemu-img create -f qcow2 k8s-node1-root.qcow2 32G
 
 qemu-system-x86_64 \
   -enable-kvm -bios OVMF.fd -cpu host -vga none -nographic -device virtio-rng-pci -debugcon file:debug.log -global isa-debugcon.iobase=0x402 \
-  -smp sockets=1,cpus=1,cores=4,threads=8 \
+  -smp 8,sockets=1,cores=4,threads=2 \
   -m 32768 \
   -hda "k8s-node1-root.qcow2" \
   -cdrom "../clear-37860-live-server.iso" \

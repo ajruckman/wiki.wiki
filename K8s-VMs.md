@@ -1,10 +1,18 @@
 ```
-parted /dev/sda mklabel gpt
-```
+# Install Ubuntu Server. Create a RAID1 array on SATA 1 and 2.
 
-```
 sysctl -w net.ipv4.ip_forward=1
 echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf
+
+parted /dev/sda print
+parted -a optimal /dev/sda mkpart data1 (73.0GB?) 100%
+
+parted /dev/sdb print
+parted -a optimal /dev/sdb mkpart data1 (73.0GB?) 100%
+
+mdadm --create --verbose /dev/md64 --level=1 --raid-devices=2 \
+  /dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNM0TB55687P-part3 \
+  /dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNZ0T312238N-part3
 ```
 
 

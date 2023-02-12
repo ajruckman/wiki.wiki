@@ -13,6 +13,18 @@ parted -a optimal /dev/sdb mkpart data1 (73.0GB?) 100%
 mdadm --create --verbose /dev/md64 --level=1 --raid-devices=2 \
   /dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNM0TB55687P-part3 \
   /dev/disk/by-id/ata-Samsung_SSD_870_EVO_500GB_S6PXNZ0T312238N-part3
+
+mkfs.ext4 -F /dev/md64
+
+blkid /dev/md64p1 # Get UUID (not PARTUUID)
+echo "UUID=1f90d149-bcb9-4d97-bd23-b4101962f90d /data1 ext4 defaults,nofail,noatime,norelatime 0 0" | tee -a /etc/fstab
+systemctl daemon-reload
+
+mkdir /data1
+mount /data1
+
+setfacl -Rm  u:v:rwx,g:v:rwx /data1
+setfacl -Rdm u:v:rwx,g:v:rwx /data1
 ```
 
 
@@ -52,6 +64,7 @@ systemctl enable k8s-tap.service
 
 ```
 su - v
+cd /data1/
 
 mkdir vm
 mkdir vm/k8s-ctrl1

@@ -150,4 +150,24 @@ qemu-system-x86_64 \
   -netdev tap,id=vnic-k8s-node1,ifname=vnic-k8s-node1,script=no,downscript=no \
   -device e1000,netdev=vnic-k8s-node1,mac=52:54:00:13:14:66 \
   -boot d
+
+...
+
+mkdir -p /etc/NetworkManager/conf.d/
+cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
+[keyfile]
+unmanaged-devices=mac:52:54:00:13:14:66
+EOF
+
+mkdir /etc/systemd/network/
+cat > /etc/systemd/network/50-static.network << EOF
+[Match]
+MACAddress=52:54:00:13:14:66
+
+[Network]
+Address=10.3.0.186/24
+Gateway=10.3.0.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
 ```

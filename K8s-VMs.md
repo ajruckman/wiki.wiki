@@ -101,7 +101,7 @@ qemu-system-x86_64 \
 
 stty rows 43 cols 132
 
-# After reboot, to get back to host: Shift+X A
+# After reboot, to get back to host: Ctrl+A X
 
 # Run
 

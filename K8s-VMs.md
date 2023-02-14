@@ -32,16 +32,20 @@ setfacl -Rdm u:v:rwx,g:v:rwx /data1
 cat > /usr/local/bin/k8s-tap.sh << EOF
 #!/bin/bash
 
-for v in "vnic-k8s-ctrl1" "vnic-k8s-node1"
+for l in "300" "301"
 do
-  echo \$v
-  #ovs-vsctl del-port vsbr0 \$v
-  #ip tuntap del mode tap \$v
-
-  ip tuntap add dev \$v mode tap user v
-  ovs-vsctl add-port vsbr0 \$v tag=300
-  ip link set dev \$v up
-  ip link set dev \$v mtu 1500
+  for v in "k8s-ctrl1" "k8s-node1"
+  do
+    echo \$v-\$l
+    ovs-vsctl del-port vsbr0 \$v-\$l
+    ip tuntap del mode tap \$v-\$l
+  
+    ip tuntap add dev \$v-\$l mode tap user v
+    ovs-vsctl add-port vsbr0 \$v-\$l tag=\$l
+    ip link set dev \$v-\$l up
+    ip link set dev \$v-\$l mtu 1500
+    echo ""
+  done
 done
 EOF
 
@@ -93,8 +97,8 @@ qemu-system-x86_64 \
   -m 2048 \
   -hda "k8s-ctrl1-root.qcow2" \
   -cdrom "../clear-37860-live-server.iso" \
-  -netdev tap,id=vnic-k8s-ctrl1,ifname=vnic-k8s-ctrl1,script=no,downscript=no \
-  -device e1000,netdev=vnic-k8s-ctrl1,mac=52:54:00:34:18:59 \
+  -netdev tap,id=k8s-ctrl1-300,ifname=k8s-ctrl1-300,script=no,downscript=no \
+  -device e1000,netdev=k8s-ctrl1-300,mac=52:54:00:34:18:59 \
   -boot d
 
 # In guest
@@ -147,8 +151,10 @@ qemu-system-x86_64 \
   -m 32768 \
   -hda "k8s-node1-root.qcow2" \
   -cdrom "../clear-37860-live-server.iso" \
-  -netdev tap,id=vnic-k8s-node1,ifname=vnic-k8s-node1,script=no,downscript=no \
-  -device e1000,netdev=vnic-k8s-node1,mac=52:54:00:13:14:66 \
+  -netdev tap,id=k8s-node1-300,ifname=k8s-node1-300,script=no,downscript=no \
+  -device e1000,netdev=k8s-node1-300,mac=52:54:00:13:14:66 \
+  -netdev tap,id=k8s-node1-301,ifname=k8s-node1-301,script=no,downscript=no \
+  -device e1000,netdev=k8s-node1-301,mac=52:54:00:6a:d3:cd \
   -boot d
 
 ...
@@ -156,11 +162,12 @@ qemu-system-x86_64 \
 mkdir -p /etc/NetworkManager/conf.d/
 cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
 [keyfile]
-unmanaged-devices=mac:52:54:00:13:14:66
+unmanaged-devices=mac:52:54:00:13:14:66;mac:52:54:00:6a:d3:cd
 EOF
 
 mkdir /etc/systemd/network/
-cat > /etc/systemd/network/50-static.network << EOF
+
+cat > /etc/systemd/network/50-static-300.network << EOF
 [Match]
 MACAddress=52:54:00:13:14:66
 
@@ -170,10 +177,54 @@ Gateway=10.3.0.1
 DNS=10.0.0.5
 Domains=tc.ruckman.dev
 EOF
+cat > /etc/systemd/network/50-static-301.network << EOF
+[Match]
+MACAddress=52:54:00:6a:d3:cd
+
+[Network]
+Address=10.3.1.87/24
+Gateway=10.3.1.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
 ```
 
 ```
+  -netdev tap,id=k8s-node1-300,ifname=k8s-node1-300,script=no,downscript=no \
+  -device e1000,netdev=k8s-node1-300,mac=52:54:00:98:fe:21 \
+  -netdev tap,id=k8s-node1-301,ifname=k8s-node1-301,script=no,downscript=no \
+  -device e1000,netdev=k8s-node1-301,mac=52:54:00:49:33:8a \
+...
+mkdir -p /etc/NetworkManager/conf.d/
+cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
+[keyfile]
+unmanaged-devices=mac:52:54:00:98:fe:21;mac:52:54:00:49:33:8a
+EOF
 
+mkdir /etc/systemd/network/
+cat > /etc/systemd/network/50-static-300.network << EOF
+[Match]
+MACAddress=52:54:00:98:fe:21
+
+[Network]
+Address=10.3.0.193/24
+Gateway=10.3.0.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
+cat > /etc/systemd/network/50-static-301.network << EOF
+[Match]
+MACAddress=52:54:00:98:fe:21
+
+[Network]
+Address=10.3.1.52/24
+Gateway=10.3.1.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
+```
+
+```
 -----
 cat > /etc/systemd/system/vm-k8s-ctrl1.service << EOF
 [Unit]

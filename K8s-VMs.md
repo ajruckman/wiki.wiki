@@ -171,3 +171,28 @@ DNS=10.0.0.5
 Domains=tc.ruckman.dev
 EOF
 ```
+
+```
+loginctl enable-linger v
+
+su - v
+
+mkdir -p ~/.config/systemd/user/
+cat > ~/.config/systemd/user/vms.service << EOF
+[Unit]
+Description=Startup tmux sessions
+
+[Service]
+Type=forking
+User=fred
+ExecStart=/usr/bin/tmux new-session -d -s k8s-ctrl1 /bin/bash -c "/data1/vm/k8s-ctrl1/start.sh"
+ExecStart=/usr/bin/tmux new-session -d -s k8s-node1 /bin/bash -c "/data1/vm/k8s-node1/start.sh"
+
+[Install]
+WantedBy=network-online.target
+EOF
+
+systemctl --user daemon-reload
+
+systemctl --user enable --now vms.service
+```

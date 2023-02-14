@@ -173,26 +173,36 @@ EOF
 ```
 
 ```
-loginctl enable-linger v
 
-su - v
-
-mkdir -p ~/.config/systemd/user/
-cat > ~/.config/systemd/user/vms.service << EOF
+-----
+cat > /etc/systemd/system/vm-k8s-ctrl1.service << EOF
 [Unit]
-Description=Startup tmux sessions
+Description=Start k8s-ctrl1 in tmux
 
 [Service]
 Type=forking
-User=fred
+User=v
+WorkingDirectory=/data1/vm/k8s-ctrl1/
 ExecStart=/usr/bin/tmux new-session -d -s k8s-ctrl1 /bin/bash -c "/data1/vm/k8s-ctrl1/start.sh"
+
+[Install]
+WantedBy=network-online.target
+EOF
+cat > /etc/systemd/system/vm-k8s-node1.service << EOF
+[Unit]
+Description=Start k8s-node1 in tmux
+
+[Service]
+Type=forking
+User=v
+WorkingDirectory=/data1/vm/k8s-node1/
 ExecStart=/usr/bin/tmux new-session -d -s k8s-node1 /bin/bash -c "/data1/vm/k8s-node1/start.sh"
 
 [Install]
 WantedBy=network-online.target
 EOF
+-----
 
-systemctl --user daemon-reload
-
-systemctl --user enable --now vms.service
+systemctl enable --now vm-k8s-ctrl1.service
+systemctl enable --now vm-k8s-node1.service
 ```

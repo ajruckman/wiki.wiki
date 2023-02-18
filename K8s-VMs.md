@@ -152,6 +152,8 @@ networkctl status
 swupd bundle-add network-basic
 
 # Follow steps: https://github.com/clearlinux/clear-linux-documentation/blob/master/source/tutorials/kubernetes.rst#id131
+
+MASTER_IP=10.3.0.193 /usr/share/clr-k8s-examples/create_stack.sh minimal
 ```
 
 ```bash

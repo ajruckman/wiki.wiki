@@ -1,4 +1,4 @@
-```
+```bash
 # Install Ubuntu Server. Create a RAID1 array on SATA 1 and 2.
 
 sysctl -w net.ipv4.ip_forward=1
@@ -27,8 +27,7 @@ setfacl -Rm  u:v:rwx,g:v:rwx /data1
 setfacl -Rdm u:v:rwx,g:v:rwx /data1
 ```
 
-
-```
+```bash
 cat > /usr/local/bin/k8s-tap.sh << EOF
 #!/bin/bash
 
@@ -76,8 +75,7 @@ ovs-vsctl list-ports vsbr0
 ovs-appctl bond/show vsbond0
 ```
 
-
-```
+```bash
 su - v
 cd /data1/
 
@@ -98,7 +96,9 @@ qemu-system-x86_64 \
   -hda "k8s-ctrl1-root.qcow2" \
   -cdrom "../clear-37860-live-server.iso" \
   -netdev tap,id=k8s-ctrl1-300,ifname=k8s-ctrl1-300,script=no,downscript=no \
-  -device e1000,netdev=k8s-ctrl1-300,mac=52:54:00:34:18:59 \
+  -device e1000,netdev=k8s-ctrl1-300,mac=52:54:00:98:fe:21 \
+  -netdev tap,id=k8s-ctrl1-301,ifname=k8s-ctrl1-301,script=no,downscript=no \
+  -device e1000,netdev=k8s-ctrl1-301,mac=52:54:00:49:33:8a \
   -boot d
 
 # In guest
@@ -115,25 +115,37 @@ qemu-system-x86_64 ... # same as above, but remove ISO and add `-boot c`
 
 stty rows 43 cols 132
 
+#####
 mkdir -p /etc/NetworkManager/conf.d/
 cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
 [keyfile]
-unmanaged-devices=mac:52:54:00:34:18:59
+unmanaged-devices=mac:52:54:00:98:fe:21;mac:52:54:00:49:33:8a
 EOF
-
+systemctl disable NetworkManager
+systemctl mask NetworkManager
+#####
 mkdir /etc/systemd/network/
-cat > /etc/systemd/network/50-static.network << EOF
+cat > /etc/systemd/network/50-static-300.network << EOF
 [Match]
-MACAddress=52:54:00:34:18:59
-
+MACAddress=52:54:00:98:fe:21
 [Network]
-Address=10.3.0.125/24
+Address=10.3.0.193/24
 Gateway=10.3.0.1
 DNS=10.0.0.5
 Domains=tc.ruckman.dev
 EOF
-
+cat > /etc/systemd/network/50-static-301.network << EOF
+[Match]
+MACAddress=52:54:00:49:33:8a
+[Network]
+Address=10.3.1.52/24
+Gateway=10.3.1.1
+DNS=10.0.0.5
+Domains=tc.ruckman.dev
+EOF
 systemctl restart systemd-networkd
+#####
+
 networkctl
 networkctl status
 
@@ -142,7 +154,7 @@ swupd bundle-add network-basic
 # Follow steps: https://github.com/clearlinux/clear-linux-documentation/blob/master/source/tutorials/kubernetes.rst#id131
 ```
 
-```
+```bash
 qemu-img create -f qcow2 k8s-node1-root.qcow2 32G
 
 qemu-system-x86_64 \
@@ -159,19 +171,21 @@ qemu-system-x86_64 \
 
 ...
 
+#####
 mkdir -p /etc/NetworkManager/conf.d/
 cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
 [keyfile]
 unmanaged-devices=mac:52:54:00:13:14:66;mac:52:54:00:6a:d3:cd
 EOF
-
+systemctl disable NetworkManager
+systemctl mask NetworkManager
+#####
 mkdir /etc/systemd/network/
-
 cat > /etc/systemd/network/50-static-300.network << EOF
 [Match]
 MACAddress=52:54:00:13:14:66
-
 [Network]
+DHCP=none
 Address=10.3.0.186/24
 Gateway=10.3.0.1
 DNS=10.0.0.5
@@ -180,52 +194,19 @@ EOF
 cat > /etc/systemd/network/50-static-301.network << EOF
 [Match]
 MACAddress=52:54:00:6a:d3:cd
-
 [Network]
+DHCP=none
 Address=10.3.1.87/24
 Gateway=10.3.1.1
 DNS=10.0.0.5
 Domains=tc.ruckman.dev
 EOF
+systemctl restart systemd-networkd
+#####
 ```
 
-```
-  -netdev tap,id=k8s-node1-300,ifname=k8s-node1-300,script=no,downscript=no \
-  -device e1000,netdev=k8s-node1-300,mac=52:54:00:98:fe:21 \
-  -netdev tap,id=k8s-node1-301,ifname=k8s-node1-301,script=no,downscript=no \
-  -device e1000,netdev=k8s-node1-301,mac=52:54:00:49:33:8a \
-...
-mkdir -p /etc/NetworkManager/conf.d/
-cat > /etc/NetworkManager/conf.d/50-unmanaged.conf << EOF
-[keyfile]
-unmanaged-devices=mac:52:54:00:98:fe:21;mac:52:54:00:49:33:8a
-EOF
-
-mkdir /etc/systemd/network/
-cat > /etc/systemd/network/50-static-300.network << EOF
-[Match]
-MACAddress=52:54:00:98:fe:21
-
-[Network]
-Address=10.3.0.193/24
-Gateway=10.3.0.1
-DNS=10.0.0.5
-Domains=tc.ruckman.dev
-EOF
-cat > /etc/systemd/network/50-static-301.network << EOF
-[Match]
-MACAddress=52:54:00:98:fe:21
-
-[Network]
-Address=10.3.1.52/24
-Gateway=10.3.1.1
-DNS=10.0.0.5
-Domains=tc.ruckman.dev
-EOF
-```
-
-```
------
+```bash
+#####
 cat > /etc/systemd/system/vm-k8s-ctrl1.service << EOF
 [Unit]
 Description=Start k8s-ctrl1 in tmux
@@ -239,6 +220,7 @@ ExecStart=/usr/bin/tmux new-session -d -s k8s-ctrl1 /bin/bash -c "/data1/vm/k8s-
 [Install]
 WantedBy=network-online.target
 EOF
+#####
 cat > /etc/systemd/system/vm-k8s-node1.service << EOF
 [Unit]
 Description=Start k8s-node1 in tmux
@@ -252,7 +234,7 @@ ExecStart=/usr/bin/tmux new-session -d -s k8s-node1 /bin/bash -c "/data1/vm/k8s-
 [Install]
 WantedBy=network-online.target
 EOF
------
+#####
 
 systemctl enable --now vm-k8s-ctrl1.service
 systemctl enable --now vm-k8s-node1.service

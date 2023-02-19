@@ -241,3 +241,13 @@ EOF
 systemctl enable --now vm-k8s-ctrl1.service
 systemctl enable --now vm-k8s-node1.service
 ```
+---
+```
+apt install zfsutils-linux
+
+zpool create data2 mirror \
+    /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_22412C807433 \
+    /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_220628804648
+
+kubectl apply -f https://openebs.github.io/charts/openebs-operator-lite.yaml -f https://openebs.github.io/charts/openebs-lite-sc.yaml
+```

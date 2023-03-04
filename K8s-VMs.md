@@ -242,6 +242,17 @@ systemctl enable --now vm-k8s-ctrl1.service
 systemctl enable --now vm-k8s-node1.service
 ```
 ---
+
+```
+udevadm info -a -n /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_22412C807433
+udevadm info -a -n /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_220628804648
+
+cat > /etc/udev/rules.d/99-v-disks.rules << EOF
+SUBSYSTEM=="block", ATTRS{wwid}=="eui.e8238fa6bf530001001b448b4e8130c0", ACTION=="add", RUN+="/bin/setfacl -m u:v:rw- /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_22412C807433"
+SUBSYSTEM=="block", ATTRS{wwid}=="eui.e8238fa6bf530001001b448b45cda69c", ACTION=="add", RUN+="/bin/setfacl -m u:v:rw- /dev/disk/by-id/nvme-WD_Blue_SN570_500GB_220628804648"
+EOF
+```
+
 ```
 apt install zfsutils-linux
 
